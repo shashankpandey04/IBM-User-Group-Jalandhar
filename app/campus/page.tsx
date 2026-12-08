@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Campus Lead Program — IBM User Group Jalandhar",
+  title: "Campus Lead Program - IBM User Group Jalandhar",
   description:
     "Apply to become a Campus Lead, pitch technical events for your college, and grow with IBM User Group Jalandhar. Volunteer-driven community with full attendee food support.",
 };
@@ -19,7 +19,7 @@ const HOW_IT_WORKS = [
     index: "02",
     title: "Pitch Your Event Idea",
     detail:
-      "Propose the exact workshop, study jam, or tech talk you want to host—tailored to what builders on your campus actually want to learn.",
+      "Propose the exact workshop, study jam, or tech talk you want to host - tailored to what builders on your campus actually want to learn.",
   },
   {
     index: "03",
@@ -46,7 +46,7 @@ const VOLUNTEER_BENEFITS = [
     index: "03",
     title: "Full Ownership of Event Pitches",
     detail:
-      "Shape your own agenda—from hands-on watsonx labs and Red Hat OpenShift workshops to Qiskit study jams and open-source sprints.",
+      "Shape your own agenda - from hands-on watsonx labs and Red Hat OpenShift workshops to Qiskit study jams and open-source sprints.",
   },
   {
     index: "04",
@@ -112,7 +112,7 @@ export default function CampusProgramPage() {
             <p className="mt-7 text-base sm:text-xl text-[#5C5F68] max-w-2xl leading-[1.7]">
               Pitch the technical events you want to host at your college, bring
               builders together, and let us cover the food cost for all
-              attendees. Built 100% by volunteers—with a clear path for top
+              attendees. Built 100% by volunteers - with a clear path for top
               performers to lead IBM UG Jalandhar.
             </p>
 
@@ -174,7 +174,7 @@ export default function CampusProgramPage() {
 
               <p className="text-base text-[#9A9EA8] leading-[1.75]">
                 IBM User Group Jalandhar is a strictly volunteer-based
-                community—there are no paid stipends or commercial quotas.
+                community - there are no paid stipends or commercial quotas.
                 Instead, we invest directly into the student experience:
                 funding attendee food at your events, connecting you with
                 practitioners, and opening regional leadership seats to

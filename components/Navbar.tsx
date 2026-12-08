@@ -13,7 +13,7 @@ const NAV_LINKS = [
 
 const CTA = {
   label: "Join Chapter",
-  href: "https://community.ibm.com",
+  href: "https://community.ibm.com/community/user/usergroup?CommunityKey=8724c4a9-0493-44ca-9bcd-01a1c7087f50",
 };
 
 export default function Navbar() {

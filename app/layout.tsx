@@ -20,7 +20,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "IBM User Group — Jalandhar",
+  title: "IBM User Group - Jalandhar",
   description:
     "An open community of developers, architects, and students in Jalandhar exploring AI, Hybrid Cloud, and Open Source.",
 };

@@ -36,7 +36,7 @@ export default function CampusSection() {
       className="relative z-10 bg-[#FBF9F5] text-[#14151A] pt-8 pb-28 sm:pt-12 sm:pb-36"
     >
       <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-24">
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#EDF3FF] via-[#F8F5F0] to-[#FCEEE5] px-8 py-14 sm:px-14 lg:px-20 sm:py-20">
+        <div className="relative overflow-hidden rounded-[2.5rem] bg-linear-to-br from-[#EDF3FF] via-[#F8F5F0] to-[#FCEEE5] px-8 py-14 sm:px-14 lg:px-20 sm:py-20">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-16 -bottom-16 h-80 w-80 rounded-full bg-white/65 blur-2xl"
