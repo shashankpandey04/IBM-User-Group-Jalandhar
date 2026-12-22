@@ -1,0 +1,79 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { createClient } from "@/lib/supabase/server";
+import type { ApplicationFormType, TrackId, UserRole } from "@/lib/types";
+
+export interface SubmitApplicationResult {
+  ok: boolean;
+  error?: string;
+}
+
+export async function submitApplicationAction(input: {
+  formType: ApplicationFormType;
+  track: TrackId | null;
+  payload: Record<string, string>;
+}): Promise<SubmitApplicationResult> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    return { ok: false, error: "You must be signed in with GitHub to apply." };
+  }
+
+  const [{ data: profile }, { data: form }] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle(),
+    supabase
+      .from("application_forms")
+      .select("type, is_open, allowed_roles")
+      .eq("type", input.formType)
+      .maybeSingle(),
+  ]);
+
+  if (!profile) {
+    return { ok: false, error: "User profile not found." };
+  }
+
+  if (!form) {
+    return { ok: false, error: "Application form not found." };
+  }
+
+  if (!form.is_open) {
+    return {
+      ok: false,
+      error: "This application form is currently closed.",
+    };
+  }
+
+  const role = profile.role as UserRole;
+  const allowedRoles = form.allowed_roles as UserRole[];
+  if (!allowedRoles.includes(role)) {
+    return {
+      ok: false,
+      error: `Your current role (${role}) is not eligible for this form. Allowed roles: ${allowedRoles.join(", ")}.`,
+    };
+  }
+
+  const { error: insertError } = await supabase.from("applications").insert({
+    form_type: input.formType,
+    user_id: user.id,
+    track: input.track,
+    status: "submitted",
+    payload: input.payload,
+  });
+
+  if (insertError) {
+    return { ok: false, error: insertError.message };
+  }
+
+  revalidatePath("/dashboard");
+  revalidatePath("/admin/applications");
+  return { ok: true };
+}
