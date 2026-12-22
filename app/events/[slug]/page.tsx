@@ -81,6 +81,23 @@ async function EventDetailContent({
       {/* Meta & Primary Cuebase CTA */}
       <div className="mt-8 flex flex-col justify-between gap-6 rounded-2xl border border-border-hairline bg-surface p-6 sm:flex-row sm:items-center">
         <div className="space-y-2 text-sm text-ink-muted">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="meta-label text-[10px] text-cobalt">
+              Hosted by{" "}
+              {event.leader_groups?.name || "IBM User Group Jalandhar"}
+            </span>
+            {event.leader_groups?.maps_url && (
+              <a
+                href={event.leader_groups.maps_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted hover:text-cobalt"
+              >
+                (View Map
+                <ArrowUpRight size={11} weight="bold" />)
+              </a>
+            )}
+          </div>
           <div className="flex items-center gap-2.5">
             <CalendarBlank size={16} weight="duotone" className="text-cobalt" />
             <span className="font-medium text-ink">

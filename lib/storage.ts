@@ -1,7 +1,12 @@
 import { createClient } from "@/lib/supabase/client";
 import { compressImageToWebP } from "@/lib/image-compress";
 
-export type PublicAssetFolder = "speakers" | "events" | "organisers" | "avatars";
+export type PublicAssetFolder =
+  | "speakers"
+  | "events"
+  | "organisers"
+  | "avatars"
+  | "groups";
 
 export async function uploadPublicImage(
   file: File,

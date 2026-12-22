@@ -82,11 +82,19 @@ export interface EventItem {
   end_date: string | null;
   venue: string;
   city: string;
+  host_group_id?: string | null;
   cover_image_url: string | null;
   cuebase_event_url: string;
   slides_url: string | null;
   repo_url: string | null;
   is_published: boolean;
+  leader_groups?: {
+    id: string;
+    name: string;
+    slug: string;
+    thumbnail_url?: string | null;
+    maps_url?: string | null;
+  } | null;
   event_speakers?: EventSpeakerJoin[];
 }
 
@@ -153,6 +161,8 @@ export interface LeaderGroup {
   name: string;
   slug: string;
   description: string | null;
+  thumbnail_url?: string | null;
+  maps_url?: string | null;
   sort_order: number;
 }
 

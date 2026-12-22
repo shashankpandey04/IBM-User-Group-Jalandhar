@@ -25,7 +25,7 @@ export async function getUpcomingEventsPreview(limit = 3): Promise<EventItem[]> 
   const { data, error } = await supabase
     .from("events")
     .select(
-      "id, slug, title, summary, description, track, status, event_date, end_date, venue, city, cover_image_url, cuebase_event_url, slides_url, repo_url, is_published, event_speakers(session_title, sort_order, speakers(id, name, headline, company, photo_url, track))"
+      "id, slug, title, summary, description, track, status, event_date, end_date, venue, city, host_group_id, cover_image_url, cuebase_event_url, slides_url, repo_url, is_published, leader_groups(id, name, slug, thumbnail_url, maps_url), event_speakers(session_title, sort_order, speakers(id, name, headline, company, photo_url, track))"
     )
     .eq("is_published", true)
     .eq("status", "upcoming")
@@ -50,7 +50,7 @@ export async function getPublishedEvents(
   let query = supabase
     .from("events")
     .select(
-      "id, slug, title, summary, description, track, status, event_date, end_date, venue, city, cover_image_url, cuebase_event_url, slides_url, repo_url, is_published, event_speakers(session_title, sort_order, speakers(id, name, headline, company, photo_url, track))"
+      "id, slug, title, summary, description, track, status, event_date, end_date, venue, city, host_group_id, cover_image_url, cuebase_event_url, slides_url, repo_url, is_published, leader_groups(id, name, slug, thumbnail_url, maps_url), event_speakers(session_title, sort_order, speakers(id, name, headline, company, photo_url, track))"
     )
     .eq("is_published", true)
     .order("event_date", { ascending: status === "upcoming" });
@@ -74,7 +74,7 @@ export async function getEventBySlug(slug: string): Promise<EventItem | null> {
   const { data, error } = await supabase
     .from("events")
     .select(
-      "id, slug, title, summary, description, track, status, event_date, end_date, venue, city, cover_image_url, cuebase_event_url, slides_url, repo_url, is_published, event_speakers(session_title, sort_order, speakers(id, name, headline, company, bio, track, photo_url, github_url, linkedin_url, twitter_url))"
+      "id, slug, title, summary, description, track, status, event_date, end_date, venue, city, host_group_id, cover_image_url, cuebase_event_url, slides_url, repo_url, is_published, leader_groups(id, name, slug, thumbnail_url, maps_url), event_speakers(session_title, sort_order, speakers(id, name, headline, company, bio, track, photo_url, github_url, linkedin_url, twitter_url))"
     )
     .eq("slug", slug)
     .eq("is_published", true)
@@ -200,7 +200,7 @@ export async function getLeaderGroups(): Promise<LeaderGroup[]> {
 
   const { data, error } = await supabase
     .from("leader_groups")
-    .select("id, name, slug, description, sort_order")
+    .select("id, name, slug, description, thumbnail_url, maps_url, sort_order")
     .order("sort_order", { ascending: true })
     .order("name", { ascending: true });
 
@@ -221,7 +221,7 @@ export async function getPublishedLeadership(
   let query = supabase
     .from("leadership_members")
     .select(
-      "id, profile_id, full_name, role_category, group_id, track, display_role, institution, tenure, bio, skills, avatar_url, linkedin_url, github_url, is_published, sort_order, leader_groups(id, name, slug), profiles(id, full_name, bio, skills, avatar_url, linkedin_url, github_url)"
+      "id, profile_id, full_name, role_category, group_id, track, display_role, institution, tenure, bio, skills, avatar_url, linkedin_url, github_url, is_published, sort_order, leader_groups(id, name, slug), profiles(id, full_name, institution, bio, skills, avatar_url, linkedin_url, github_url)"
     )
     .eq("is_published", true)
     .order("sort_order", { ascending: true })
@@ -238,6 +238,7 @@ export async function getPublishedLeadership(
   return rows.map((m) => ({
     ...m,
     full_name: m.full_name || m.profiles?.full_name || "",
+    institution: m.institution ?? m.profiles?.institution ?? null,
     bio: m.bio ?? m.profiles?.bio ?? null,
     skills:
       m.skills && m.skills.length > 0
@@ -247,4 +248,87 @@ export async function getPublishedLeadership(
     linkedin_url: m.linkedin_url ?? m.profiles?.linkedin_url ?? null,
     github_url: m.github_url ?? m.profiles?.github_url ?? null,
   }));
+}
+
+export async function getLeaderGroupBySlug(
+  slug: string
+): Promise<LeaderGroup | null> {
+  "use cache";
+  cacheTag("leadership");
+  cacheLife("minutes");
+
+  const supabase = createPublicClient();
+  if (!supabase) return null;
+
+  const { data, error } = await supabase
+    .from("leader_groups")
+    .select(
+      "id, name, slug, description, thumbnail_url, maps_url, sort_order"
+    )
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (error || !data) return null;
+  return data as LeaderGroup;
+}
+
+export async function getGroupMembers(
+  groupId: string
+): Promise<LeadershipMember[]> {
+  "use cache";
+  cacheTag("leadership");
+  cacheLife("minutes");
+
+  const supabase = createPublicClient();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase
+    .from("leadership_members")
+    .select(
+      "id, profile_id, full_name, role_category, group_id, track, display_role, institution, tenure, bio, skills, avatar_url, linkedin_url, github_url, is_published, sort_order, leader_groups(id, name, slug), profiles(id, full_name, institution, bio, skills, avatar_url, linkedin_url, github_url)"
+    )
+    .eq("is_published", true)
+    .eq("group_id", groupId)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error || !data) return [];
+
+  const rows = data as unknown as LeadershipMember[];
+  return rows.map((m) => ({
+    ...m,
+    full_name: m.full_name || m.profiles?.full_name || "",
+    institution: m.institution ?? m.profiles?.institution ?? null,
+    bio: m.bio ?? m.profiles?.bio ?? null,
+    skills:
+      m.skills && m.skills.length > 0
+        ? m.skills
+        : (m.profiles?.skills ?? []),
+    avatar_url: m.avatar_url ?? m.profiles?.avatar_url ?? null,
+    linkedin_url: m.linkedin_url ?? m.profiles?.linkedin_url ?? null,
+    github_url: m.github_url ?? m.profiles?.github_url ?? null,
+  }));
+}
+
+export async function getEventsByHostGroup(
+  groupId: string
+): Promise<EventItem[]> {
+  "use cache";
+  cacheTag("events");
+  cacheLife("minutes");
+
+  const supabase = createPublicClient();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase
+    .from("events")
+    .select(
+      "id, slug, title, summary, description, track, status, event_date, end_date, venue, city, host_group_id, cover_image_url, cuebase_event_url, slides_url, repo_url, is_published, leader_groups(id, name, slug, thumbnail_url, maps_url)"
+    )
+    .eq("is_published", true)
+    .eq("host_group_id", groupId)
+    .order("event_date", { ascending: false });
+
+  if (error || !data) return [];
+  return data as unknown as EventItem[];
 }

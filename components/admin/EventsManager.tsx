@@ -12,7 +12,13 @@ import {
 import { deleteEventAction, saveEventAction } from "@/app/admin/actions";
 import { uploadPublicImage } from "@/lib/storage";
 import { TRACK_LIST } from "@/lib/tracks";
-import type { EventItem, EventStatus, Speaker, TrackId } from "@/lib/types";
+import type {
+  EventItem,
+  EventStatus,
+  LeaderGroup,
+  Speaker,
+  TrackId,
+} from "@/lib/types";
 
 interface AssignedSpeaker {
   speaker_id: string;
@@ -22,10 +28,12 @@ interface AssignedSpeaker {
 export default function EventsManager({
   events,
   speakers,
+  groups,
   lockedTrack,
 }: {
   events: EventItem[];
   speakers: Speaker[];
+  groups: LeaderGroup[];
   lockedTrack: TrackId | null;
 }) {
   const router = useRouter();
@@ -39,6 +47,7 @@ export default function EventsManager({
   const [eventDate, setEventDate] = useState("");
   const [venue, setVenue] = useState("");
   const [city, setCity] = useState("Jalandhar");
+  const [hostGroupId, setHostGroupId] = useState<string>("");
   const [coverUrl, setCoverUrl] = useState<string | null>(null);
   const [cuebaseUrl, setCuebaseUrl] = useState("https://cuebase.netlify.app");
   const [slidesUrl, setSlidesUrl] = useState("");
@@ -62,6 +71,7 @@ export default function EventsManager({
     setEventDate("");
     setVenue("");
     setCity("Jalandhar");
+    setHostGroupId("");
     setCoverUrl(null);
     setCuebaseUrl("https://cuebase.netlify.app");
     setSlidesUrl("");
@@ -81,6 +91,7 @@ export default function EventsManager({
     setEventDate(ev.event_date.slice(0, 16));
     setVenue(ev.venue);
     setCity(ev.city);
+    setHostGroupId(ev.host_group_id ?? "");
     setCoverUrl(ev.cover_image_url);
     setCuebaseUrl(ev.cuebase_event_url);
     setSlidesUrl(ev.slides_url ?? "");
@@ -136,6 +147,7 @@ export default function EventsManager({
       event_date: new Date(eventDate).toISOString(),
       venue,
       city,
+      host_group_id: hostGroupId || null,
       cover_image_url: coverUrl,
       cuebase_event_url: cuebaseUrl,
       slides_url: slidesUrl || null,
@@ -236,9 +248,21 @@ export default function EventsManager({
             onChange={(e) => setEventDate(e.target.value)}
             className="rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink"
           />
+          <select
+            value={hostGroupId}
+            onChange={(e) => setHostGroupId(e.target.value)}
+            className="rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink"
+          >
+            <option value="">Host: IBM User Group Jalandhar (Chapter)</option>
+            {groups.map((g) => (
+              <option key={g.id} value={g.id}>
+                Host Group: {g.name}
+              </option>
+            ))}
+          </select>
           <input
             required
-            placeholder="Venue (e.g. NIT Jalandhar Auditorium)"
+            placeholder="Venue (e.g. Block 34 Auditorium / Room 204)"
             value={venue}
             onChange={(e) => setVenue(e.target.value)}
             className="rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink"

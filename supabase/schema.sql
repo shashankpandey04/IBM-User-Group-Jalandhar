@@ -589,3 +589,15 @@ grant insert, update on public.applications to authenticated;
 grant select, insert, update, delete on public.application_forms,
   public.vendor_expenses, public.site_settings to authenticated;
 grant select, insert on public.audit_logs to authenticated;
+
+-- ----------------------------------------------------------------------------
+-- 13. Group Thumbnails, Maps URL & Event Host Group
+-- ----------------------------------------------------------------------------
+alter table public.leader_groups
+  add column if not exists thumbnail_url text,
+  add column if not exists maps_url text;
+
+alter table public.events
+  add column if not exists host_group_id uuid references public.leader_groups(id) on delete set null;
+
+create index if not exists idx_events_host_group on public.events (host_group_id);

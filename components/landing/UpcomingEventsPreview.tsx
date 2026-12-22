@@ -121,6 +121,11 @@ export default async function UpcomingEventsPreview() {
                       {event.summary}
                     </p>
 
+                    <p className="meta-label mt-3 text-[10px] text-cobalt">
+                      Hosted by{" "}
+                      {event.leader_groups?.name || "IBM User Group Jalandhar"}
+                    </p>
+
                     <div className="mt-5 space-y-2 border-t border-border-hairline pt-4 text-xs text-ink-muted">
                       <div className="flex items-center gap-2">
                         <CalendarBlank

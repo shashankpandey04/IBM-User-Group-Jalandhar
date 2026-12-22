@@ -33,6 +33,7 @@ interface UserOption {
   id: string;
   full_name: string;
   email: string | null;
+  institution: string | null;
   avatar_url: string | null;
   bio: string | null;
   skills: string[];
@@ -58,7 +59,10 @@ export default function LeadershipManager({
   const [groupName, setGroupName] = useState("");
   const [groupSlug, setGroupSlug] = useState("");
   const [groupDesc, setGroupDesc] = useState("");
+  const [groupThumbnail, setGroupThumbnail] = useState<string | null>(null);
+  const [groupMapsUrl, setGroupMapsUrl] = useState("");
   const [groupOrder, setGroupOrder] = useState("0");
+  const [uploadingGroupThumb, setUploadingGroupThumb] = useState(false);
   const [savingGroup, setSavingGroup] = useState(false);
 
   // Leader form state
@@ -88,6 +92,8 @@ export default function LeadershipManager({
     setGroupName("");
     setGroupSlug("");
     setGroupDesc("");
+    setGroupThumbnail(null);
+    setGroupMapsUrl("");
     setGroupOrder("0");
   };
 
@@ -96,10 +102,29 @@ export default function LeadershipManager({
     setGroupName(g.name);
     setGroupSlug(g.slug);
     setGroupDesc(g.description ?? "");
+    setGroupThumbnail(g.thumbnail_url ?? null);
+    setGroupMapsUrl(g.maps_url ?? "");
     setGroupOrder(String(g.sort_order));
     setNotice(null);
     setError(null);
     groupFormRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  const handleGroupThumbUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingGroupThumb(true);
+    setError(null);
+    try {
+      const url = await uploadPublicImage(file, "groups");
+      setGroupThumbnail(url);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Upload failed");
+    } finally {
+      setUploadingGroupThumb(false);
+    }
   };
 
   const resetMemberForm = () => {
@@ -126,6 +151,7 @@ export default function LeadershipManager({
     const u = users.find((item) => item.id === selectedId);
     if (!u) return;
     if (!fullName) setFullName(u.full_name);
+    if (!institution && u.institution) setInstitution(u.institution);
     if (!bio && u.bio) setBio(u.bio);
     if (!skillsText && u.skills?.length) setSkillsText(u.skills.join(", "));
     if (!avatarUrl && u.avatar_url) setAvatarUrl(u.avatar_url);
@@ -168,6 +194,8 @@ export default function LeadershipManager({
       name: groupName,
       slug: groupSlug || groupName,
       description: groupDesc || null,
+      thumbnail_url: groupThumbnail,
+      maps_url: groupMapsUrl || null,
       sort_order: Number(groupOrder) || 0,
     });
     setSavingGroup(false);
@@ -291,49 +319,74 @@ export default function LeadershipManager({
           )}
         </div>
 
-        <form
-          onSubmit={handleSaveGroup}
-          className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-4"
-        >
-          <input
-            required
-            placeholder="Group Name (e.g. NIT Jalandhar)"
-            value={groupName}
-            onChange={(e) => setGroupName(e.target.value)}
-            className="rounded-xl border border-border-hairline bg-canvas px-3.5 py-2 text-xs text-ink"
-          />
-          <input
-            placeholder="Slug (auto if blank)"
-            value={groupSlug}
-            onChange={(e) => setGroupSlug(e.target.value)}
-            className="rounded-xl border border-border-hairline bg-canvas px-3.5 py-2 font-mono text-xs text-ink"
-          />
-          <input
-            placeholder="Short description (optional)"
-            value={groupDesc}
-            onChange={(e) => setGroupDesc(e.target.value)}
-            className="rounded-xl border border-border-hairline bg-canvas px-3.5 py-2 text-xs text-ink"
-          />
-          <div className="flex gap-2">
+        <form onSubmit={handleSaveGroup} className="mt-4 space-y-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <input
+              required
+              placeholder="Group Name (e.g. Lovely Professional University)"
+              value={groupName}
+              onChange={(e) => setGroupName(e.target.value)}
+              className="rounded-xl border border-border-hairline bg-canvas px-3.5 py-2 text-xs text-ink"
+            />
+            <input
+              placeholder="Slug (auto if blank)"
+              value={groupSlug}
+              onChange={(e) => setGroupSlug(e.target.value)}
+              className="rounded-xl border border-border-hairline bg-canvas px-3.5 py-2 font-mono text-xs text-ink"
+            />
+            <input
+              type="url"
+              placeholder="Google Maps Location URL (optional)"
+              value={groupMapsUrl}
+              onChange={(e) => setGroupMapsUrl(e.target.value)}
+              className="rounded-xl border border-border-hairline bg-canvas px-3.5 py-2 text-xs text-ink"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+            <input
+              placeholder="Short description (optional)"
+              value={groupDesc}
+              onChange={(e) => setGroupDesc(e.target.value)}
+              className="rounded-xl border border-border-hairline bg-canvas px-3.5 py-2 text-xs text-ink sm:col-span-2"
+            />
             <input
               type="number"
-              placeholder="Order"
+              placeholder="Sort Order"
               value={groupOrder}
               onChange={(e) => setGroupOrder(e.target.value)}
-              className="w-20 rounded-xl border border-border-hairline bg-canvas px-3 py-2 text-xs text-ink"
+              className="rounded-xl border border-border-hairline bg-canvas px-3 py-2 text-xs text-ink"
             />
-            <button
-              type="submit"
-              disabled={savingGroup}
-              className="flex-1 rounded-full bg-cobalt px-4 py-2 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
-            >
-              {savingGroup
-                ? "Saving..."
-                : editingGroupId
-                  ? "Update Group"
-                  : "Add Group"}
-            </button>
+            <div className="flex items-center gap-2">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border-hairline bg-canvas px-3 py-2 text-[11px] font-medium text-ink hover:border-cobalt">
+                <UploadSimple size={13} weight="bold" />
+                {uploadingGroupThumb ? "Uploading..." : "Thumbnail"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleGroupThumbUpload}
+                  className="hidden"
+                />
+              </label>
+              <button
+                type="submit"
+                disabled={savingGroup || uploadingGroupThumb}
+                className="flex-1 rounded-full bg-cobalt px-4 py-2 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+              >
+                {savingGroup
+                  ? "Saving..."
+                  : editingGroupId
+                    ? "Update Group"
+                    : "Add Group"}
+              </button>
+            </div>
           </div>
+
+          {groupThumbnail && (
+            <p className="font-mono text-[11px] text-track-oss">
+              Group thumbnail ready ({groupThumbnail.split("/").pop()})
+            </p>
+          )}
         </form>
 
         {groups.length > 0 && (
@@ -466,24 +519,9 @@ export default function LeadershipManager({
           )}
 
           <input
-            required
-            placeholder="Display Role (e.g. Founder, AI Track Lead)"
-            value={displayRole}
-            onChange={(e) => setDisplayRole(e.target.value)}
-            className="rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink"
-          />
-
-          <input
-            placeholder="College / Organization (optional)"
+            placeholder="College / Organization (auto from profile)"
             value={institution}
             onChange={(e) => setInstitution(e.target.value)}
-            className="rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink"
-          />
-
-          <input
-            placeholder="Tenure (e.g. 2026 – Present)"
-            value={tenure}
-            onChange={(e) => setTenure(e.target.value)}
             className="rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink"
           />
 

@@ -12,7 +12,7 @@ async function LeadershipContent() {
     await Promise.all([
       supabase
         .from("leader_groups")
-        .select("id, name, slug, description, sort_order")
+        .select("id, name, slug, description, thumbnail_url, maps_url, sort_order")
         .order("sort_order", { ascending: true })
         .order("name", { ascending: true }),
       supabase
@@ -22,7 +22,7 @@ async function LeadershipContent() {
         .order("created_at", { ascending: true }),
       supabase
         .from("profiles")
-        .select("id, full_name, email, avatar_url, bio, skills, linkedin_url, github_url")
+        .select("id, full_name, email, institution, avatar_url, bio, skills, linkedin_url, github_url")
         .order("full_name", { ascending: true }),
     ]);
 
@@ -35,6 +35,7 @@ async function LeadershipContent() {
           id: string;
           full_name: string;
           email: string | null;
+          institution: string | null;
           avatar_url: string | null;
           bio: string | null;
           skills: string[];

@@ -81,6 +81,7 @@ export async function saveEventAction(input: {
   event_date: string;
   venue: string;
   city: string;
+  host_group_id?: string | null;
   cover_image_url: string | null;
   cuebase_event_url: string;
   slides_url: string | null;
@@ -111,6 +112,7 @@ export async function saveEventAction(input: {
       event_date: input.event_date,
       venue: input.venue.trim(),
       city: input.city.trim() || "Jalandhar",
+      host_group_id: input.host_group_id || null,
       cover_image_url: input.cover_image_url || null,
       cuebase_event_url: input.cuebase_event_url.trim(),
       slides_url: input.slides_url?.trim() || null,
@@ -659,6 +661,8 @@ export async function saveLeaderGroupAction(input: {
   name: string;
   slug: string;
   description: string | null;
+  thumbnail_url?: string | null;
+  maps_url?: string | null;
   sort_order: number;
 }): Promise<ActionResult> {
   try {
@@ -672,6 +676,8 @@ export async function saveLeaderGroupAction(input: {
         .replace(/[^a-z0-9-]+/g, "-")
         .replace(/(^-|-$)/g, ""),
       description: input.description?.trim() || null,
+      thumbnail_url: input.thumbnail_url || null,
+      maps_url: input.maps_url?.trim() || null,
       sort_order: Number(input.sort_order) || 0,
     };
 
@@ -698,7 +704,7 @@ export async function saveLeaderGroupAction(input: {
     updateTag("leadership");
     revalidatePath("/");
     revalidatePath("/track-leads");
-    revalidatePath("/campus-leads");
+    revalidatePath("/campus");
     revalidatePath("/admin/leadership");
     return { ok: true };
   } catch (err) {
@@ -724,7 +730,7 @@ export async function deleteLeaderGroupAction(
     updateTag("leadership");
     revalidatePath("/");
     revalidatePath("/track-leads");
-    revalidatePath("/campus-leads");
+    revalidatePath("/campus");
     revalidatePath("/admin/leadership");
     return { ok: true };
   } catch (err) {
@@ -735,6 +741,21 @@ export async function deleteLeaderGroupAction(
   }
 }
 
+const TRACK_LABELS: Record<TrackId, string> = {
+  ai: "watsonx & Applied AI",
+  cloud: "Hybrid Cloud & OpenShift",
+  quantum: "Quantum & Qiskit",
+  oss: "Open Source & Systems",
+};
+
+function formatAutoTenure() {
+  const label = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    year: "numeric",
+  }).format(new Date());
+  return `${label} – Present`;
+}
+
 export async function saveLeadershipMemberAction(input: {
   id?: string;
   profile_id: string | null;
@@ -742,9 +763,9 @@ export async function saveLeadershipMemberAction(input: {
   role_category: LeaderCategory;
   group_id: string | null;
   track: TrackId | null;
-  display_role: string;
+  display_role?: string;
   institution: string | null;
-  tenure: string | null;
+  tenure?: string | null;
   bio: string | null;
   skills: string[];
   avatar_url: string | null;
@@ -756,15 +777,26 @@ export async function saveLeadershipMemberAction(input: {
   try {
     const { supabase, userId } = await verifyStaff(["admin"]);
 
+    const derivedRole =
+      input.display_role?.trim() ||
+      (input.role_category === "track_lead"
+        ? `${TRACK_LABELS[input.track ?? "ai"]} Track Lead`
+        : input.role_category === "campus_lead"
+          ? "Campus Lead"
+          : "Regional Lead");
+
+    const derivedTenure =
+      input.tenure?.trim() || (!input.id ? formatAutoTenure() : null);
+
     const payload = {
       profile_id: input.profile_id || null,
       full_name: input.full_name.trim(),
       role_category: input.role_category,
       group_id: input.group_id || null,
       track: input.role_category === "track_lead" ? input.track : null,
-      display_role: input.display_role.trim(),
+      display_role: derivedRole,
       institution: input.institution?.trim() || null,
-      tenure: input.tenure?.trim() || null,
+      ...(derivedTenure !== null ? { tenure: derivedTenure } : {}),
       bio: input.bio?.trim() || null,
       skills: input.skills,
       avatar_url: input.avatar_url || null,
@@ -799,7 +831,7 @@ export async function saveLeadershipMemberAction(input: {
     updateTag("leadership");
     revalidatePath("/");
     revalidatePath("/track-leads");
-    revalidatePath("/campus-leads");
+    revalidatePath("/campus");
     revalidatePath("/admin/leadership");
     return { ok: true };
   } catch (err) {
@@ -831,7 +863,7 @@ export async function deleteLeadershipMemberAction(
     updateTag("leadership");
     revalidatePath("/");
     revalidatePath("/track-leads");
-    revalidatePath("/campus-leads");
+    revalidatePath("/campus");
     revalidatePath("/admin/leadership");
     return { ok: true };
   } catch (err) {
