@@ -55,7 +55,7 @@ export default function AdminEventsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="meta-label text-cobalt">Programming</span>
+        <span className="meta-label text-coral">Programming</span>
         <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink">
           Events &amp; Sessions
         </h1>

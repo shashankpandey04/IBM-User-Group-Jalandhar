@@ -10,14 +10,14 @@ export default async function AnnouncementBanner() {
   }
 
   return (
-    <div className="border-b border-cobalt/15 bg-cobalt-soft px-4 py-2 text-xs text-ink">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2 text-center">
-        <Megaphone size={14} weight="duotone" className="text-cobalt" />
-        <span className="font-medium">{banner.message}</span>
+    <div className="border-b-[1.5px] border-[#1A1918]/15 bg-[#FFD866] px-4 py-2 text-xs text-[#2B2308]">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-2 text-center">
+        <Megaphone size={14} weight="duotone" className="text-[#1A1918]" />
+        <span className="font-semibold">{banner.message}</span>
         {banner.link_url && (
           <Link
             href={banner.link_url}
-            className="inline-flex items-center gap-1 font-semibold text-cobalt hover:underline"
+            className="inline-flex items-center gap-1 rounded-full border border-[#1A1918] bg-white px-2.5 py-0.5 font-bold text-[#1A1918] transition-colors hover:bg-[#F05A3E] hover:text-white"
           >
             {banner.link_text || "Learn more"}
             <ArrowRight size={12} weight="bold" />

@@ -165,52 +165,47 @@ function LoginContent() {
   };
 
   return (
-    <section className="border-b border-border-hairline bg-canvas">
-      <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 lg:py-24">
+    <section className="bg-[#FAF8F5]">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-20">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD5] bg-white px-4 py-1.5 text-xs font-bold text-[#1A1918] transition-colors hover:border-[#1A1918]"
         >
-          <ArrowLeft size={15} weight="bold" />
+          <ArrowLeft size={14} weight="bold" />
           Back to home
         </Link>
 
-        <div className="mt-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Column */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border-hairline bg-surface px-3.5 py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
-              <span className="meta-label text-ink-muted">
-                Member &amp; Organiser Portal
-              </span>
+            <div className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#1A1918] bg-[#FFD866] px-3.5 py-1 text-xs font-bold text-[#2B2308] -rotate-1 shadow-[2px_2px_0px_#1A1918]">
+              Member &amp; Organiser Portal
             </div>
 
-            <BlurText
-              text="Your builder workspace for Jalandhar's chapter."
-              delay={40}
-              animateBy="words"
-              direction="bottom"
-              className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl"
-            />
+            <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#1A1918] sm:text-5xl">
+              Your builder workspace for Jalandhar&apos;s chapter.
+            </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-              Sign in to submit speaker proposals, pitch campus workshops, and
-              manage your passwordless Passkeys. Event ticketing and check-ins
-              remain on Cuebase Events.
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#5E5A54] sm:text-base">
+              Sign in to pitch talks, apply for campus chapters, and manage
+              passwordless Passkeys. Event ticketing &amp; check-ins stay on
+              Cuebase Events.
             </p>
 
-            {/* 3-Column Hairline Strip */}
-            <div className="mt-12 grid grid-cols-1 divide-y divide-border-hairline border-y border-border-hairline sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {/* 3-Column Sticker Strip */}
+            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {PORTAL_HIGHLIGHTS.map((item) => (
                 <div
                   key={item.index}
-                  className="py-6 sm:px-6 sm:first:pl-0 sm:last:pr-0"
+                  className="rounded-2xl border-[1.5px] border-[#E5DFD5] bg-white p-5"
                 >
-                  <span className="meta-label text-cobalt">{item.index}</span>
-                  <h2 className="mt-3 font-display text-base font-semibold text-ink">
+                  <span className="inline-flex rounded-full bg-[#FFF0EC] px-2.5 py-0.5 text-xs font-bold text-[#F05A3E]">
+                    {item.index}
+                  </span>
+                  <h2 className="mt-3 font-display text-base font-bold text-[#1A1918]">
                     {item.title}
                   </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5E5A54]">
                     {item.description}
                   </p>
                 </div>
@@ -220,28 +215,28 @@ function LoginContent() {
 
           {/* Right Auth Card */}
           <div className="lg:col-span-5">
-            <div className="bg-blueprint-dots rounded-2xl border border-border-hairline bg-surface p-6 sm:p-8">
+            <div className="rounded-3xl border-[1.5px] border-[#1A1918] bg-white p-6 shadow-[5px_5px_0px_#1A1918] sm:p-8">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+                <h2 className="font-display text-xl font-extrabold tracking-tight text-[#1A1918]">
                   {mode === "signin" ? "Sign in" : "Create account"}
                 </h2>
-                <span className="meta-label text-[10px] text-ink-subtle">
+                <span className="rounded-full bg-[#FAF8F5] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#8B857C]">
                   PB / IN
                 </span>
               </div>
 
               {/* Mode Switcher */}
-              <div className="mt-5 grid grid-cols-2 gap-1 rounded-full border border-border-hairline bg-canvas p-1">
+              <div className="mt-5 grid grid-cols-2 gap-1 rounded-full border border-[#E5DFD5] bg-[#FAF8F5] p-1">
                 <button
                   type="button"
                   onClick={() => {
                     setMode("signin");
                     setErrorMsg(null);
                   }}
-                  className={`rounded-full py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-full py-1.5 text-xs font-bold transition-colors ${
                     mode === "signin"
-                      ? "bg-surface text-ink"
-                      : "text-ink-muted hover:text-ink"
+                      ? "bg-[#1A1918] text-white"
+                      : "text-[#5E5A54] hover:text-[#1A1918]"
                   }`}
                 >
                   Sign In
@@ -252,10 +247,10 @@ function LoginContent() {
                     setMode("signup");
                     setErrorMsg(null);
                   }}
-                  className={`rounded-full py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-full py-1.5 text-xs font-bold transition-colors ${
                     mode === "signup"
-                      ? "bg-surface text-ink"
-                      : "text-ink-muted hover:text-ink"
+                      ? "bg-[#1A1918] text-white"
+                      : "text-[#5E5A54] hover:text-[#1A1918]"
                   }`}
                 >
                   Create Account
@@ -263,13 +258,13 @@ function LoginContent() {
               </div>
 
               {errorMsg && (
-                <div className="mt-5 rounded-xl border border-track-cloud/30 bg-track-cloud-soft px-4 py-3 text-xs font-medium text-track-cloud">
+                <div className="mt-5 rounded-2xl border border-[#da1e28]/30 bg-[#fff1f1] px-4 py-3 text-xs font-semibold text-[#da1e28]">
                   {errorMsg}
                 </div>
               )}
 
               {notice && (
-                <div className="mt-5 rounded-xl border border-track-oss/30 bg-track-oss-soft px-4 py-3 text-xs font-medium text-track-oss">
+                <div className="mt-5 rounded-2xl border border-[#19472B]/30 bg-[#D7F0E0] px-4 py-3 text-xs font-semibold text-[#19472B]">
                   {notice}
                 </div>
               )}
@@ -277,7 +272,7 @@ function LoginContent() {
               <form onSubmit={handleEmailAuth} className="mt-6 space-y-4">
                 {mode === "signup" && (
                   <div>
-                    <label className="meta-label block text-ink-muted">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5A54]">
                       Full Name
                     </label>
                     <input
@@ -286,13 +281,13 @@ function LoginContent() {
                       placeholder="e.g. Aarav Sharma"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] placeholder:text-[#8B857C] focus:border-[#F05A3E] focus:outline-none"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label className="meta-label block text-ink-muted">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5A54]">
                     Email Address
                   </label>
                   <input
@@ -302,12 +297,12 @@ function LoginContent() {
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] placeholder:text-[#8B857C] focus:border-[#F05A3E] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="meta-label block text-ink-muted">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5A54]">
                     Password
                   </label>
                   <input
@@ -320,14 +315,14 @@ function LoginContent() {
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] placeholder:text-[#8B857C] focus:border-[#F05A3E] focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading || passkeyLoading}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-cobalt px-6 py-3 text-sm font-medium text-white transition-all hover:bg-cobalt-hover disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[#1A1918] bg-[#F05A3E] px-6 py-3 text-sm font-bold text-white shadow-[3px_3px_0px_#1A1918] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#D9482D] disabled:opacity-60"
                 >
                   {mode === "signin" ? (
                     <>
@@ -346,23 +341,23 @@ function LoginContent() {
               {mode === "signin" && (
                 <>
                   <div className="my-5 flex items-center gap-3">
-                    <div className="h-px flex-1 bg-border-hairline" />
-                    <span className="meta-label text-[10px] text-ink-subtle">
+                    <div className="h-px flex-1 bg-[#E8E3D9]" />
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8B857C]">
                       or
                     </span>
-                    <div className="h-px flex-1 bg-border-hairline" />
+                    <div className="h-px flex-1 bg-[#E8E3D9]" />
                   </div>
 
                   <button
                     type="button"
                     onClick={handlePasskeySignIn}
                     disabled={loading || passkeyLoading}
-                    className="flex w-full items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-cobalt hover:text-cobalt disabled:opacity-60"
+                    className="flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[#1A1918] bg-white px-6 py-3 text-sm font-bold text-[#1A1918] shadow-[2px_2px_0px_#1A1918] transition-all hover:-translate-y-0.5 hover:bg-[#FFD866] disabled:opacity-60"
                   >
                     <Fingerprint
                       size={18}
                       weight="duotone"
-                      className="text-cobalt"
+                      className="text-[#F05A3E]"
                     />
                     {passkeyLoading
                       ? "Waiting for Passkey..."
@@ -371,11 +366,11 @@ function LoginContent() {
                 </>
               )}
 
-              <div className="mt-6 flex items-start gap-2.5 border-t border-border-hairline pt-5 text-xs text-ink-muted">
+              <div className="mt-6 flex items-start gap-2.5 border-t border-[#E8E3D9] pt-5 text-xs text-[#5E5A54]">
                 <ShieldCheck
                   size={16}
                   weight="duotone"
-                  className="mt-0.5 shrink-0 text-cobalt"
+                  className="mt-0.5 shrink-0 text-[#F05A3E]"
                 />
                 <span>
                   Register Passkeys inside your Member Portal after signing in.
@@ -383,7 +378,7 @@ function LoginContent() {
               </div>
             </div>
 
-            <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-ink-subtle">
+            <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] font-medium text-[#8B857C]">
               <Key size={12} weight="duotone" />
               Secured by Supabase Auth &amp; WebAuthn Passkeys
             </p>

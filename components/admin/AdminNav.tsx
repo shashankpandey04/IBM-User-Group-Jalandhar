@@ -117,11 +117,11 @@ export default function AdminNav({
   const navContent = (
     <div className="flex h-full flex-col justify-between gap-6">
       <div className="space-y-6">
-        <div className="rounded-xl border border-border-hairline bg-canvas p-3.5">
-          <span className="meta-label text-[10px] text-cobalt">
+        <div className="rounded-2xl border-[1.5px] border-[#1A1918] bg-[#FFD866] p-3.5 shadow-[2px_2px_0px_#1A1918]">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#2B2308]">
             {role === "admin" ? "Admin Console" : "Track Lead Console"}
           </span>
-          <p className="mt-1 truncate font-display text-sm font-bold text-ink">
+          <p className="mt-1 truncate font-display text-sm font-extrabold text-[#1A1918]">
             {fullName}
           </p>
         </div>
@@ -134,7 +134,7 @@ export default function AdminNav({
 
           return (
             <div key={sec.title}>
-              <span className="meta-label px-3 text-[10px] text-ink-subtle">
+              <span className="px-3 text-[10px] font-bold uppercase tracking-wider text-[#8B857C]">
                 {sec.title}
               </span>
               <nav className="mt-2 space-y-1">
@@ -149,10 +149,10 @@ export default function AdminNav({
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
+                      className={`flex items-center gap-2.5 rounded-full px-3.5 py-2 text-xs font-bold transition-all ${
                         active
-                          ? "bg-cobalt text-white"
-                          : "text-ink-muted hover:bg-canvas hover:text-ink"
+                          ? "border-[1.5px] border-[#1A1918] bg-[#F05A3E] text-white shadow-[2px_2px_0px_#1A1918]"
+                          : "text-[#5E5A54] hover:bg-[#FAF8F5] hover:text-[#1A1918]"
                       }`}
                     >
                       <Icon size={16} weight="duotone" />
@@ -166,17 +166,17 @@ export default function AdminNav({
         })}
       </div>
 
-      <div className="space-y-1.5 border-t border-border-hairline pt-4">
+      <div className="space-y-1.5 border-t border-[#E8E3D9] pt-4">
         <Link
           href="/dashboard"
-          className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-ink-muted hover:bg-canvas hover:text-ink"
+          className="flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-[#5E5A54] hover:bg-[#FAF8F5] hover:text-[#1A1918]"
         >
-          <SquaresFour size={15} weight="duotone" className="text-cobalt" />
+          <SquaresFour size={15} weight="duotone" className="text-[#F05A3E]" />
           Member Portal
         </Link>
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-ink-muted hover:bg-canvas hover:text-ink"
+          className="flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-[#5E5A54] hover:bg-[#FAF8F5] hover:text-[#1A1918]"
         >
           <ArrowLeft size={15} weight="bold" />
           Public Website
@@ -188,14 +188,14 @@ export default function AdminNav({
   return (
     <>
       {/* Mobile Console Bar */}
-      <div className="flex items-center justify-between border-b border-border-hairline bg-surface px-4 py-3 lg:hidden">
-        <span className="meta-label text-cobalt">
+      <div className="flex items-center justify-between border-b border-[#E8E3D9] bg-white px-4 py-3 lg:hidden">
+        <span className="text-xs font-extrabold uppercase tracking-wider text-[#F05A3E]">
           {role === "admin" ? "Admin Console" : "Track Lead Console"}
         </span>
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink"
+          className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#FAF8F5] px-3 py-1.5 text-xs font-bold text-[#1A1918]"
         >
           {mobileOpen ? <X size={14} /> : <List size={14} />}
           Menu
@@ -203,13 +203,13 @@ export default function AdminNav({
       </div>
 
       {mobileOpen && (
-        <div className="border-b border-border-hairline bg-surface p-4 lg:hidden">
+        <div className="border-b border-[#E8E3D9] bg-white p-4 lg:hidden">
           {navContent}
         </div>
       )}
 
       {/* Desktop Fixed-Width Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-border-hairline bg-surface p-5 lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-[#E8E3D9] bg-white p-5 lg:block">
         {navContent}
       </aside>
     </>

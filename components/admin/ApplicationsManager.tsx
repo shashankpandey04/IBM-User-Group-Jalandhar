@@ -83,7 +83,7 @@ export default function ApplicationsManager({
             placeholder="Search by applicant name, email, form, or response..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-xl border border-border-hairline bg-canvas py-2 pr-4 pl-9 text-xs text-ink placeholder:text-ink-subtle focus:border-cobalt focus:outline-none"
+            className="w-full rounded-xl border border-border-hairline bg-canvas py-2 pr-4 pl-9 text-xs text-ink placeholder:text-ink-subtle focus:border-coral focus:outline-none"
           />
         </div>
         <span className="meta-label text-[10px] text-ink-subtle">
@@ -166,7 +166,7 @@ export default function ApplicationsManager({
                     {/* Whole Applicant Profile Details by User ID */}
                     <div className="mb-4 rounded-xl border border-border-hairline bg-surface p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline pb-3">
-                        <span className="meta-label text-[10px] text-cobalt">
+                        <span className="meta-label text-[10px] text-coral">
                           Applicant Profile
                         </span>
                         <span className="font-mono text-[10px] text-ink-subtle">
@@ -208,7 +208,7 @@ export default function ApplicationsManager({
                                   href={app.profiles.linkedin_url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-xs font-medium text-cobalt hover:underline"
+                                  className="text-xs font-medium text-coral hover:underline"
                                 >
                                   LinkedIn Profile →
                                 </a>
@@ -218,7 +218,7 @@ export default function ApplicationsManager({
                                   href={app.profiles.github_url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-xs font-medium text-cobalt hover:underline"
+                                  className="text-xs font-medium text-coral hover:underline"
                                 >
                                   GitHub Profile →
                                 </a>
@@ -331,7 +331,7 @@ export default function ApplicationsManager({
                             [app.id]: e.target.value as ApplicationStatus,
                           }))
                         }
-                        className="rounded-xl border border-border-hairline bg-surface px-3 py-2 text-xs font-medium text-ink focus:border-cobalt focus:outline-none"
+                        className="rounded-xl border border-border-hairline bg-surface px-3 py-2 text-xs font-medium text-ink focus:border-coral focus:outline-none"
                       >
                         {APPLICATION_STAGES.map((st) => (
                           <option key={st.id} value={st.id}>
@@ -350,7 +350,7 @@ export default function ApplicationsManager({
                             [app.id]: e.target.value,
                           }))
                         }
-                        className="flex-1 rounded-xl border border-border-hairline bg-surface px-3.5 py-2 text-xs text-ink placeholder:text-ink-subtle focus:border-cobalt focus:outline-none"
+                        className="flex-1 rounded-xl border border-border-hairline bg-surface px-3.5 py-2 text-xs text-ink placeholder:text-ink-subtle focus:border-coral focus:outline-none"
                       />
 
                       <div className="flex items-center gap-2">
@@ -364,7 +364,7 @@ export default function ApplicationsManager({
                           type="button"
                           disabled={busyId === app.id}
                           onClick={() => handleUpdateStage(app)}
-                          className="rounded-full bg-cobalt px-5 py-2 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+                          className="rounded-full bg-coral px-5 py-2 text-xs font-medium text-white hover:bg-coral-hover disabled:opacity-60"
                         >
                           {busyId === app.id ? "Updating..." : "Update Stage"}
                         </button>

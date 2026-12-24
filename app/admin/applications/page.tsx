@@ -85,7 +85,7 @@ async function ApplicationsContent({
           href={`/admin/applications${sp.status ? `?status=${sp.status}` : ""}`}
           className={`rounded-full border px-3 py-1 text-xs font-medium ${
             !(sp.type ?? "")
-              ? "border-cobalt bg-cobalt text-white"
+              ? "border-coral bg-coral text-white"
               : "border-border-hairline bg-surface text-ink-muted hover:text-ink"
           }`}
         >
@@ -101,7 +101,7 @@ async function ApplicationsContent({
               href={`/admin/applications?${params.toString()}`}
               className={`rounded-full border px-3 py-1 text-xs font-medium ${
                 sp.type === f.type
-                  ? "border-cobalt bg-cobalt text-white"
+                  ? "border-coral bg-coral text-white"
                   : "border-border-hairline bg-surface text-ink-muted hover:text-ink"
               }`}
             >
@@ -176,7 +176,7 @@ export default function AdminApplicationsPage({
   return (
     <div className="space-y-6">
       <div>
-        <span className="meta-label text-cobalt">Review Queue</span>
+        <span className="meta-label text-coral">Review Queue</span>
         <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink">
           Application Management
         </h1>

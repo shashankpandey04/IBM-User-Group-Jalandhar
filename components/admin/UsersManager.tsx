@@ -101,7 +101,7 @@ export default function UsersManager({ users }: { users: Profile[] }) {
             placeholder="Search registered users by name or email..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-xl border border-border-hairline bg-canvas py-2 pr-4 pl-9 text-xs text-ink placeholder:text-ink-subtle focus:border-cobalt focus:outline-none"
+            className="w-full rounded-xl border border-border-hairline bg-canvas py-2 pr-4 pl-9 text-xs text-ink placeholder:text-ink-subtle focus:border-coral focus:outline-none"
           />
         </div>
 
@@ -113,7 +113,7 @@ export default function UsersManager({ users }: { users: Profile[] }) {
               onClick={() => setRoleFilter(r)}
               className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
                 roleFilter === r
-                  ? "border-cobalt bg-cobalt text-white"
+                  ? "border-coral bg-coral text-white"
                   : "border-border-hairline bg-canvas text-ink-muted hover:text-ink"
               }`}
             >
@@ -152,7 +152,7 @@ export default function UsersManager({ users }: { users: Profile[] }) {
                   <h2 className="font-display text-base font-bold text-ink">
                     {u.full_name}
                   </h2>
-                  <span className="meta-label rounded-full border border-border-hairline bg-canvas px-2.5 py-0.5 text-[10px] text-cobalt">
+                  <span className="meta-label rounded-full border border-border-hairline bg-canvas px-2.5 py-0.5 text-[10px] text-coral">
                     {u.role}
                   </span>
                 </div>
@@ -200,7 +200,7 @@ export default function UsersManager({ users }: { users: Profile[] }) {
                   type="button"
                   disabled={busyId === u.id}
                   onClick={() => handleSaveRole(u)}
-                  className="rounded-full bg-cobalt px-4 py-1.5 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+                  className="rounded-full bg-coral px-4 py-1.5 text-xs font-medium text-white hover:bg-coral-hover disabled:opacity-60"
                 >
                   {busyId === u.id ? "Saving..." : "Save Role"}
                 </button>
@@ -209,7 +209,7 @@ export default function UsersManager({ users }: { users: Profile[] }) {
                   type="button"
                   disabled={resetBusyId === u.id || !u.email}
                   onClick={() => handlePasswordReset(u)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-cobalt hover:text-cobalt disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-coral hover:text-coral disabled:opacity-50"
                 >
                   <Key size={13} weight="duotone" />
                   {resetBusyId === u.id ? "Sending..." : "Reset Password"}

@@ -72,24 +72,24 @@ export default function ProfileForm({ profile }: { profile: Profile }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6 rounded-2xl border border-border-hairline bg-surface p-6 md:p-8"
+      className="space-y-6 rounded-3xl border-[1.5px] border-[#1A1918] bg-white p-6 shadow-[4px_4px_0px_#1A1918] md:p-8"
     >
       {error && (
-        <div className="rounded-xl border border-track-cloud/30 bg-track-cloud-soft px-4 py-3 text-xs font-medium text-track-cloud">
+        <div className="rounded-2xl border border-[#da1e28]/30 bg-[#fff1f1] px-4 py-3 text-xs font-semibold text-[#da1e28]">
           {error}
         </div>
       )}
 
       {saved && (
-        <div className="flex items-center gap-2 rounded-xl border border-track-oss/30 bg-track-oss-soft px-4 py-3 text-xs font-medium text-track-oss">
+        <div className="flex items-center gap-2 rounded-2xl border border-[#19472B]/30 bg-[#D7F0E0] px-4 py-3 text-xs font-bold text-[#19472B]">
           <CheckCircle size={15} weight="duotone" />
           Profile saved. If you are assigned to Leadership, Track Leads, or
           Campus Leads, your public card updates automatically.
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-5 border-b border-border-hairline pb-6">
-        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-border-hairline bg-mist">
+      <div className="flex flex-wrap items-center gap-5 border-b border-[#E8E3D9] pb-6">
+        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-[1.5px] border-[#1A1918] bg-[#FAF8F5]">
           {avatarUrl ? (
             <Image
               src={avatarUrl}
@@ -99,14 +99,14 @@ export default function ProfileForm({ profile }: { profile: Profile }) {
               sizes="80px"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center font-display text-xl font-bold text-ink-muted">
+            <div className="flex h-full w-full items-center justify-center bg-[#E8E0FF] font-display text-xl font-bold text-[#382273]">
               {fullName[0] || "U"}
             </div>
           )}
         </div>
 
         <div>
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-hairline bg-canvas px-4 py-2 text-xs font-medium text-ink hover:border-cobalt">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-[#1A1918] bg-[#FAF8F5] px-4 py-2 text-xs font-bold text-[#1A1918] transition-colors hover:bg-[#FFD866]">
             <UploadSimple size={14} weight="bold" />
             {uploading ? "Uploading WebP..." : "Upload Portrait (WebP)"}
             <input
@@ -116,7 +116,7 @@ export default function ProfileForm({ profile }: { profile: Profile }) {
               className="hidden"
             />
           </label>
-          <p className="mt-2 text-[11px] text-ink-subtle">
+          <p className="mt-2 text-[11px] text-[#8B857C]">
             Automatically resized to 600px WebP and cached.
           </p>
         </div>
@@ -124,29 +124,31 @@ export default function ProfileForm({ profile }: { profile: Profile }) {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label className="meta-label block text-ink-muted">Full Name</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5A54]">
+            Full Name
+          </label>
           <input
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink focus:border-cobalt focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] focus:border-[#F05A3E] focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="meta-label block text-ink-muted">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5A54]">
             College / Organization
           </label>
           <input
             placeholder="e.g. NIT Jalandhar / Company"
             value={institution}
             onChange={(e) => setInstitution(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink focus:border-cobalt focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] focus:border-[#F05A3E] focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="meta-label block text-ink-muted">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5A54]">
             LinkedIn URL
           </label>
           <input
@@ -154,49 +156,53 @@ export default function ProfileForm({ profile }: { profile: Profile }) {
             placeholder="https://linkedin.com/in/..."
             value={linkedinUrl}
             onChange={(e) => setLinkedinUrl(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink focus:border-cobalt focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] focus:border-[#F05A3E] focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="meta-label block text-ink-muted">GitHub URL</label>
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5A54]">
+            GitHub URL
+          </label>
           <input
             type="url"
             placeholder="https://github.com/..."
             value={githubUrl}
             onChange={(e) => setGithubUrl(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink focus:border-cobalt focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] focus:border-[#F05A3E] focus:outline-none"
           />
         </div>
       </div>
 
       <div>
-        <label className="meta-label block text-ink-muted">
+        <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5A54]">
           Skills &amp; Focus Areas (comma-separated)
         </label>
         <input
           placeholder="e.g. Hybrid Cloud, OpenShift, watsonx, Python"
           value={skillsText}
           onChange={(e) => setSkillsText(e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink focus:border-cobalt focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] focus:border-[#F05A3E] focus:outline-none"
         />
       </div>
 
       <div>
-        <label className="meta-label block text-ink-muted">Bio</label>
+        <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5A54]">
+          Bio
+        </label>
         <textarea
           rows={4}
           placeholder="Tell the community what you build, research, or mentor on."
           value={bio}
           onChange={(e) => setBio(e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink focus:border-cobalt focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] focus:border-[#F05A3E] focus:outline-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={saving || uploading}
-        className="rounded-full bg-cobalt px-6 py-2.5 text-sm font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+        className="rounded-full border-[1.5px] border-[#1A1918] bg-[#F05A3E] px-6 py-2.5 text-sm font-bold text-white shadow-[3px_3px_0px_#1A1918] transition-all hover:-translate-y-0.5 hover:bg-[#D9482D] disabled:opacity-60"
       >
         {saving ? "Saving..." : "Save Profile"}
       </button>

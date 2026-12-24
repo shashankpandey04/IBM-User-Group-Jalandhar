@@ -41,7 +41,7 @@ export default function AdminSpeakersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="meta-label text-cobalt">Roster</span>
+        <span className="meta-label text-coral">Roster</span>
         <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink">
           Speakers Directory
         </h1>

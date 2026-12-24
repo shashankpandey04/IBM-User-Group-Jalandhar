@@ -30,17 +30,17 @@ export default function ApplicationTimeline({
         return (
           <div key={idx} className="relative flex gap-3 pl-1">
             {!isLast && (
-              <span className="absolute top-3.5 left-[7px] h-[calc(100%-4px)] w-px bg-border-hairline" />
+              <span className="absolute top-3.5 left-[7px] h-[calc(100%-4px)] w-px bg-[#E8E3D9]" />
             )}
             <span
               className={`relative mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${meta.dotClass}`}
             />
             <div className="min-w-0 flex-1 pb-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-xs font-semibold text-ink">
+                <span className="text-xs font-bold text-[#1A1918]">
                   {meta.label}
                 </span>
-                <span className="font-mono text-[10px] text-ink-subtle">
+                <span className="font-mono text-[10px] text-[#8B857C]">
                   {new Date(entry.created_at).toLocaleDateString("en-IN", {
                     day: "numeric",
                     month: "short",
@@ -49,7 +49,7 @@ export default function ApplicationTimeline({
                 </span>
               </div>
               {entry.note && (
-                <p className="mt-0.5 text-xs text-ink-muted">{entry.note}</p>
+                <p className="mt-0.5 text-xs text-[#5E5A54]">{entry.note}</p>
               )}
             </div>
           </div>

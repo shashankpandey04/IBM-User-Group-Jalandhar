@@ -29,7 +29,7 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="meta-label text-cobalt">Admin Only</span>
+        <span className="meta-label text-coral">Admin Only</span>
         <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink">
           Site Settings
         </h1>

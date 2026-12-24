@@ -249,14 +249,14 @@ export default function CampusManageClient({
       {/* Header + Public Link */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border-hairline bg-surface p-5">
         <div>
-          <span className="meta-label text-cobalt">Campus Group Workspace</span>
+          <span className="meta-label text-coral">Campus Group Workspace</span>
           <h1 className="mt-1 font-display text-2xl font-bold text-ink">
             {group.name}
           </h1>
         </div>
         <Link
           href={`/campus/${group.slug}`}
-          className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-canvas px-4 py-2 text-xs font-medium text-ink hover:border-cobalt hover:text-cobalt"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-canvas px-4 py-2 text-xs font-medium text-ink hover:border-coral hover:text-coral"
         >
           View Public Group Page
           <ArrowUpRight size={13} weight="bold" />
@@ -286,7 +286,7 @@ export default function CampusManageClient({
             }}
             className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
               tab === t.id
-                ? "border-cobalt bg-cobalt text-white"
+                ? "border-coral bg-coral text-white"
                 : "border-border-hairline bg-surface text-ink-muted hover:text-ink"
             }`}
           >
@@ -352,7 +352,7 @@ export default function CampusManageClient({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-hairline bg-canvas px-4 py-2 text-xs font-medium text-ink hover:border-cobalt">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-hairline bg-canvas px-4 py-2 text-xs font-medium text-ink hover:border-coral">
               <UploadSimple size={14} weight="bold" />
               {uploadingThumb ? "Uploading..." : "Upload Group Thumbnail"}
               <input
@@ -379,7 +379,7 @@ export default function CampusManageClient({
             <button
               type="submit"
               disabled={savingGroup || uploadingThumb}
-              className="rounded-full bg-cobalt px-6 py-2.5 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+              className="rounded-full bg-coral px-6 py-2.5 text-xs font-medium text-white hover:bg-coral-hover disabled:opacity-60"
             >
               {savingGroup ? "Saving..." : "Save Group Info"}
             </button>
@@ -481,7 +481,7 @@ export default function CampusManageClient({
               <button
                 type="submit"
                 disabled={savingMember || uploadingMember}
-                className="rounded-full bg-cobalt px-5 py-2 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+                className="rounded-full bg-coral px-5 py-2 text-xs font-medium text-white hover:bg-coral-hover disabled:opacity-60"
               >
                 {savingMember
                   ? "Saving..."
@@ -499,7 +499,7 @@ export default function CampusManageClient({
                 className="flex items-center justify-between gap-4 rounded-2xl border border-border-hairline bg-surface p-4"
               >
                 <div>
-                  <span className="meta-label text-[10px] text-cobalt">
+                  <span className="meta-label text-[10px] text-coral">
                     {m.role_category === "core_team"
                       ? "Core Team"
                       : "Volunteer"}
@@ -763,7 +763,7 @@ export default function CampusManageClient({
             <button
               type="submit"
               disabled={savingForm}
-              className="rounded-full bg-cobalt px-5 py-2 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+              className="rounded-full bg-coral px-5 py-2 text-xs font-medium text-white hover:bg-coral-hover disabled:opacity-60"
             >
               {savingForm
                 ? "Saving..."
@@ -780,7 +780,7 @@ export default function CampusManageClient({
                 className="flex items-center justify-between gap-4 rounded-2xl border border-border-hairline bg-surface p-4"
               >
                 <div>
-                  <span className="meta-label text-[10px] text-cobalt">
+                  <span className="meta-label text-[10px] text-coral">
                     {f.is_open ? "Open" : "Closed"} • {f.type}
                   </span>
                   <h3 className="mt-1 font-display text-base font-bold text-ink">
@@ -899,7 +899,7 @@ export default function CampusManageClient({
                       type="button"
                       disabled={busyAppId === app.id}
                       onClick={() => handleReviewApp(app)}
-                      className="rounded-full bg-cobalt px-4 py-2 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+                      className="rounded-full bg-coral px-4 py-2 text-xs font-medium text-white hover:bg-coral-hover disabled:opacity-60"
                     >
                       {busyAppId === app.id ? "Saving..." : "Update Stage"}
                     </button>

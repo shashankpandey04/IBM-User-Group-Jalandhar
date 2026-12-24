@@ -52,7 +52,7 @@ async function OverviewContent() {
       label: "Active Reviews",
       value: pendingApps ?? 0,
       href: "/admin/applications",
-      accent: "text-cobalt",
+      accent: "text-coral",
     },
     {
       label: "Total Applications",
@@ -107,12 +107,12 @@ async function OverviewContent() {
           <Link
             key={item.label}
             href={item.href}
-            className="rounded-2xl border border-border-hairline bg-surface p-5 transition-colors hover:border-cobalt"
+            className="rounded-2xl border-[1.5px] border-[#E5DFD5] bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#1A1918] hover:shadow-[3px_3px_0px_#1A1918]"
           >
-            <span className="meta-label block text-[10px] text-ink-subtle">
+            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#8B857C]">
               {item.label}
             </span>
-            <p className={`mt-2 font-display text-3xl font-bold ${item.accent}`}>
+            <p className="mt-2 font-display text-3xl font-extrabold text-[#1A1918] tabular-nums">
               {item.value}
             </p>
           </Link>
@@ -123,83 +123,87 @@ async function OverviewContent() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Link
           href="/admin/applications"
-          className="flex items-center justify-between rounded-2xl border border-border-hairline bg-surface p-5 transition-colors hover:border-cobalt"
+          className="flex items-center justify-between rounded-2xl border-[1.5px] border-[#E5DFD5] bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#1A1918] hover:shadow-[3px_3px_0px_#1A1918]"
         >
           <div>
-            <span className="meta-label text-[10px] text-cobalt">Queue</span>
-            <p className="mt-1 font-display text-base font-bold text-ink">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#F05A3E]">
+              Queue
+            </span>
+            <p className="mt-1 font-display text-base font-bold text-[#1A1918]">
               Review Applications
             </p>
           </div>
-          <ArrowRight size={16} weight="bold" className="text-cobalt" />
+          <ArrowRight size={16} weight="bold" className="text-[#F05A3E]" />
         </Link>
 
         <Link
           href="/admin/events"
-          className="flex items-center justify-between rounded-2xl border border-border-hairline bg-surface p-5 transition-colors hover:border-cobalt"
+          className="flex items-center justify-between rounded-2xl border-[1.5px] border-[#E5DFD5] bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#1A1918] hover:shadow-[3px_3px_0px_#1A1918]"
         >
           <div>
-            <span className="meta-label text-[10px] text-cobalt">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#F05A3E]">
               Calendar
             </span>
-            <p className="mt-1 font-display text-base font-bold text-ink">
+            <p className="mt-1 font-display text-base font-bold text-[#1A1918]">
               Manage Events
             </p>
           </div>
-          <ArrowRight size={16} weight="bold" className="text-cobalt" />
+          <ArrowRight size={16} weight="bold" className="text-[#F05A3E]" />
         </Link>
 
         {isAdmin && (
           <Link
             href="/admin/forms"
-            className="flex items-center justify-between rounded-2xl border border-border-hairline bg-surface p-5 transition-colors hover:border-cobalt"
+            className="flex items-center justify-between rounded-2xl border-[1.5px] border-[#E5DFD5] bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#1A1918] hover:shadow-[3px_3px_0px_#1A1918]"
           >
             <div>
-              <span className="meta-label text-[10px] text-cobalt">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#F05A3E]">
                 Builder
               </span>
-              <p className="mt-1 font-display text-base font-bold text-ink">
+              <p className="mt-1 font-display text-base font-bold text-[#1A1918]">
                 Application Creator
               </p>
             </div>
-            <ArrowRight size={16} weight="bold" className="text-cobalt" />
+            <ArrowRight size={16} weight="bold" className="text-[#F05A3E]" />
           </Link>
         )}
       </div>
 
       {/* Recent Audit Logs (Admin Only) */}
       {isAdmin && (
-        <div className="rounded-2xl border border-border-hairline bg-surface p-6">
-          <div className="flex items-center justify-between border-b border-border-hairline pb-4">
+        <div className="rounded-3xl border-[1.5px] border-[#E5DFD5] bg-white p-6">
+          <div className="flex items-center justify-between border-b border-[#E8E3D9] pb-4">
             <div>
-              <span className="meta-label text-cobalt">Security &amp; Audit</span>
-              <h2 className="mt-1 font-display text-lg font-bold text-ink">
+              <span className="inline-flex rounded-full bg-[#E8E0FF] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#382273]">
+                Security &amp; Audit
+              </span>
+              <h2 className="mt-2 font-display text-lg font-extrabold text-[#1A1918]">
                 Recent Activity Log
               </h2>
             </div>
           </div>
 
           {logs.length === 0 ? (
-            <p className="mt-4 text-xs text-ink-muted">
+            <p className="mt-4 text-xs text-[#5E5A54]">
               No audit log entries recorded yet.
             </p>
           ) : (
-            <div className="mt-4 divide-y divide-border-hairline">
+            <div className="mt-4 divide-y divide-[#E8E3D9]">
               {logs.map((log) => (
                 <div
                   key={log.id}
                   className="flex flex-wrap items-center justify-between gap-2 py-3 text-xs"
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-border-hairline bg-canvas px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
+                    <span className="rounded-full border border-[#E5DFD5] bg-[#FAF8F5] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1A1918]">
                       {log.action}
                     </span>
-                    <span className="font-mono text-ink-muted">
+                    <span className="font-mono text-[#5E5A54]">
                       {log.entity_type}
                       {log.entity_id ? `:${log.entity_id.slice(0, 8)}` : ""}
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-ink-subtle">
+                  <span className="font-mono text-[10px] text-[#8B857C]">
                     {new Date(log.created_at).toLocaleString("en-IN")}
                   </span>
                 </div>
@@ -216,8 +220,10 @@ export default function AdminOverviewPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="meta-label text-cobalt">Operations</span>
-        <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink">
+        <span className="inline-flex rounded-full border border-[#1A1918] bg-[#FFD866] px-3 py-0.5 text-[11px] font-bold text-[#2B2308]">
+          Operations
+        </span>
+        <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#1A1918]">
           Console Overview
         </h1>
       </div>
@@ -228,7 +234,7 @@ export default function AdminOverviewPage() {
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div
                 key={i}
-                className="h-24 animate-pulse rounded-2xl border border-border-hairline bg-surface"
+                className="h-24 animate-pulse rounded-2xl border border-[#E5DFD5] bg-white"
               />
             ))}
           </div>

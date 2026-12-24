@@ -316,7 +316,7 @@ export default function EventsManager({
 
         {/* Cover Upload (WebP 1200px) */}
         <div className="flex flex-wrap items-center gap-4">
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-hairline bg-canvas px-4 py-2 text-xs font-medium text-ink hover:border-cobalt">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-hairline bg-canvas px-4 py-2 text-xs font-medium text-ink hover:border-coral">
             <UploadSimple size={15} weight="bold" />
             {uploading ? "Compressing & Uploading..." : "Upload Cover (WebP)"}
             <input
@@ -356,7 +356,7 @@ export default function EventsManager({
                     { speaker_id: speakers[0].id, session_title: "" },
                   ])
                 }
-                className="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-canvas px-3 py-1 text-xs font-medium text-ink hover:border-cobalt"
+                className="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-canvas px-3 py-1 text-xs font-medium text-ink hover:border-coral"
               >
                 <Plus size={12} weight="bold" />
                 Add Speaker
@@ -434,7 +434,7 @@ export default function EventsManager({
         <button
           type="submit"
           disabled={saving || uploading}
-          className="rounded-full bg-cobalt px-6 py-2.5 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+          className="rounded-full bg-coral px-6 py-2.5 text-xs font-medium text-white hover:bg-coral-hover disabled:opacity-60"
         >
           {saving ? "Saving..." : editingId ? "Update Event" : "Create Event"}
         </button>
@@ -449,7 +449,7 @@ export default function EventsManager({
           >
             <div>
               <div className="flex items-center gap-2">
-                <span className="meta-label text-[10px] text-cobalt">
+                <span className="meta-label text-[10px] text-coral">
                   {ev.track} • {ev.status}
                 </span>
                 {!ev.is_published && (
@@ -470,7 +470,7 @@ export default function EventsManager({
               <button
                 type="button"
                 onClick={() => loadForEdit(ev)}
-                className="rounded-full border border-border-hairline bg-canvas px-4 py-1.5 text-xs font-medium text-ink hover:border-cobalt"
+                className="rounded-full border border-border-hairline bg-canvas px-4 py-1.5 text-xs font-medium text-ink hover:border-coral"
               >
                 Edit
               </button>

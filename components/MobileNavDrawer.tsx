@@ -27,10 +27,10 @@ export function DesktopNavLinks({ links }: { links: NavLink[] }) {
           <Link
             key={item.href}
             href={item.href}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+            className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition-all ${
               active
-                ? "bg-cobalt-soft text-cobalt"
-                : "text-ink-muted hover:bg-mist hover:text-ink"
+                ? "border-[1.5px] border-[#1A1918] bg-[#FFF0EC] text-[#F05A3E] shadow-[2px_2px_0px_#1A1918]"
+                : "text-[#5E5A54] hover:bg-white hover:text-[#1A1918]"
             }`}
           >
             {item.label}
@@ -73,7 +73,7 @@ export function MobileNavDrawer({
         onClick={() => setOpen((prev) => !prev)}
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={open}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-hairline bg-surface text-ink transition-colors hover:border-cobalt"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-[#1A1918]/20 bg-white text-[#1A1918] transition-colors hover:border-[#1A1918]"
       >
         {open ? <X size={18} weight="bold" /> : <List size={18} weight="bold" />}
       </button>
@@ -83,12 +83,12 @@ export function MobileNavDrawer({
           {/* Backdrop */}
           <div
             onClick={() => setOpen(false)}
-            className="fixed inset-x-0 top-16 bottom-0 z-40 bg-ink/20 backdrop-blur-xs"
+            className="fixed inset-x-0 top-16 bottom-0 z-40 bg-[#1A1918]/25 backdrop-blur-xs"
           />
 
           {/* Slide-down Drawer */}
-          <div className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border-hairline bg-canvas px-5 py-5">
-            <nav className="space-y-1">
+          <div className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b-[1.5px] border-[#1A1918] bg-[#FAF8F5] px-5 py-5">
+            <nav className="space-y-1.5">
               {links.map((item) => {
                 const isHash = item.href.startsWith("/#");
                 const active = !isHash && pathname.startsWith(item.href);
@@ -97,10 +97,10 @@ export function MobileNavDrawer({
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                    className={`flex items-center justify-between rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
                       active
-                        ? "bg-cobalt-soft text-cobalt"
-                        : "text-ink hover:bg-surface"
+                        ? "border-[1.5px] border-[#1A1918] bg-[#FFF0EC] text-[#F05A3E]"
+                        : "text-[#1A1918] hover:bg-white"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -109,13 +109,13 @@ export function MobileNavDrawer({
               })}
             </nav>
 
-            <div className="mt-4 space-y-2 border-t border-border-hairline pt-4">
+            <div className="mt-4 space-y-2 border-t border-[#E8E3D9] pt-4">
               {isSignedIn ? (
                 <div className="grid grid-cols-2 gap-2">
                   <Link
                     href="/dashboard"
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-center rounded-xl border border-border-hairline bg-surface px-4 py-2.5 text-xs font-semibold text-ink"
+                    className="flex items-center justify-center rounded-full border-[1.5px] border-[#1A1918] bg-white px-4 py-2.5 text-xs font-bold text-[#1A1918]"
                   >
                     Member Portal
                   </Link>
@@ -123,7 +123,7 @@ export function MobileNavDrawer({
                     <Link
                       href="/admin"
                       onClick={() => setOpen(false)}
-                      className="flex items-center justify-center rounded-xl bg-cobalt px-4 py-2.5 text-xs font-semibold text-white"
+                      className="flex items-center justify-center rounded-full border-[1.5px] border-[#1A1918] bg-[#FFD866] px-4 py-2.5 text-xs font-bold text-[#2B2308]"
                     >
                       Admin Console
                     </Link>
@@ -133,7 +133,7 @@ export function MobileNavDrawer({
                 <Link
                   href="/login"
                   onClick={() => setOpen(false)}
-                  className="flex w-full items-center justify-center rounded-xl bg-cobalt px-4 py-3 text-sm font-medium text-white"
+                  className="flex w-full items-center justify-center rounded-full border-[1.5px] border-[#1A1918] bg-[#F05A3E] px-4 py-3 text-sm font-bold text-white shadow-[3px_3px_0px_#1A1918]"
                 >
                   Sign in to Portal
                 </Link>
@@ -143,10 +143,10 @@ export function MobileNavDrawer({
                 href="https://cuebase.netlify.app"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-between rounded-xl border border-border-hairline bg-surface px-4 py-2.5 text-xs font-medium text-ink-muted"
+                className="flex w-full items-center justify-between rounded-full border border-[#E5DFD5] bg-white px-4 py-2.5 text-xs font-semibold text-[#5E5A54]"
               >
                 <span className="inline-flex items-center gap-2">
-                  <Ticket size={14} weight="duotone" className="text-cobalt" />
+                  <Ticket size={14} weight="duotone" className="text-[#F05A3E]" />
                   Event Partner: Cuebase Events
                 </span>
                 <ArrowUpRight size={13} weight="bold" />

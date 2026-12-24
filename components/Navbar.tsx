@@ -33,14 +33,14 @@ async function MobileNavWrapper() {
 export default function Navbar() {
   return (
     <header className="glass-nav sticky top-0 z-50 w-full">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:px-10">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="group flex shrink-0 items-center gap-2.5">
-          <span className="h-2 w-2 rounded-full bg-cobalt transition-transform group-hover:scale-125" />
-          <div className="flex items-baseline gap-1.5">
-            <span className="font-display text-sm font-bold tracking-tight text-ink sm:text-base">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#F05A3E] transition-transform group-hover:scale-125" />
+          <div className="flex items-baseline gap-2">
+            <span className="font-display text-sm font-extrabold tracking-tight text-[#1A1918] sm:text-base">
               IBM User Group
             </span>
-            <span className="meta-label hidden text-[10px] text-ink-muted sm:inline">
+            <span className="hidden rounded-full border border-[#1A1918] bg-[#FFD866] px-2.5 py-0.5 text-[10px] font-bold text-[#2B2308] sm:inline">
               Jalandhar
             </span>
           </div>

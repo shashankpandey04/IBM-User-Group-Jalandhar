@@ -110,7 +110,7 @@ export default function SettingsManager({
       <button
         type="submit"
         disabled={saving}
-        className="rounded-full bg-cobalt px-6 py-2.5 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+        className="rounded-full bg-coral px-6 py-2.5 text-xs font-medium text-white hover:bg-coral-hover disabled:opacity-60"
       >
         {saving ? "Saving..." : "Save Banner Settings"}
       </button>

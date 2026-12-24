@@ -32,7 +32,7 @@ export default function UserNavClient({ user }: UserNavClientProps) {
     return (
       <Link
         href="/login"
-        className="inline-flex items-center gap-1.5 rounded-full bg-cobalt px-3.5 py-2 text-xs font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-cobalt-hover sm:px-4 sm:text-sm"
+        className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#F05A3E] px-3.5 py-1.5 text-xs font-bold text-white shadow-[2px_2px_0px_#1A1918] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#D9482D] hover:shadow-[3px_3px_0px_#1A1918] sm:px-4 sm:text-sm"
       >
         <SignIn size={15} weight="bold" />
         <span>Sign in</span>
@@ -46,16 +46,16 @@ export default function UserNavClient({ user }: UserNavClientProps) {
     <div className="flex items-center gap-1.5 sm:gap-2">
       <Link
         href="/dashboard"
-        className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-cobalt/40 hover:text-cobalt"
+        className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918]/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#1A1918] transition-all hover:border-[#1A1918] hover:shadow-[2px_2px_0px_#1A1918]"
       >
-        <SquaresFour size={14} weight="duotone" className="text-cobalt" />
+        <SquaresFour size={14} weight="duotone" className="text-[#F05A3E]" />
         <span className="hidden sm:inline">Portal</span>
       </Link>
 
       {isStaff && (
         <Link
           href="/admin"
-          className="inline-flex items-center gap-1.5 rounded-full border border-cobalt/30 bg-cobalt-soft px-3 py-1.5 text-xs font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#FFD866] px-3 py-1.5 text-xs font-bold text-[#2B2308] shadow-[2px_2px_0px_#1A1918] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5"
         >
           <ShieldCheck size={14} weight="duotone" />
           <span className="hidden sm:inline">Console</span>
@@ -66,7 +66,7 @@ export default function UserNavClient({ user }: UserNavClientProps) {
         type="button"
         onClick={handleSignOut}
         title={`Sign out (${user.fullName})`}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border-hairline bg-surface text-ink-muted transition-colors hover:border-border-strong hover:text-ink"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-full border-[1.5px] border-[#1A1918]/20 bg-white text-[#5E5A54] transition-all hover:border-[#1A1918] hover:text-[#1A1918]"
       >
         <SignOut size={14} weight="bold" />
       </button>

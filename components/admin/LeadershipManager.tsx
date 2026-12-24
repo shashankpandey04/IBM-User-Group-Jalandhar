@@ -303,7 +303,7 @@ export default function LeadershipManager({
       >
         <div className="flex items-center justify-between">
           <div>
-            <span className="meta-label text-cobalt">Groups &amp; Campuses</span>
+            <span className="meta-label text-coral">Groups &amp; Campuses</span>
             <h2 className="mt-1 font-display text-lg font-bold text-ink">
               {editingGroupId
                 ? `Editing Group: ${groupName}`
@@ -360,7 +360,7 @@ export default function LeadershipManager({
               className="rounded-xl border border-border-hairline bg-canvas px-3 py-2 text-xs text-ink"
             />
             <div className="flex items-center gap-2">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border-hairline bg-canvas px-3 py-2 text-[11px] font-medium text-ink hover:border-cobalt">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border-hairline bg-canvas px-3 py-2 text-[11px] font-medium text-ink hover:border-coral">
                 <UploadSimple size={13} weight="bold" />
                 {uploadingGroupThumb ? "Uploading..." : "Thumbnail"}
                 <input
@@ -373,7 +373,7 @@ export default function LeadershipManager({
               <button
                 type="submit"
                 disabled={savingGroup || uploadingGroupThumb}
-                className="flex-1 rounded-full bg-cobalt px-4 py-2 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+                className="flex-1 rounded-full bg-coral px-4 py-2 text-xs font-medium text-white hover:bg-coral-hover disabled:opacity-60"
               >
                 {savingGroup
                   ? "Saving..."
@@ -398,7 +398,7 @@ export default function LeadershipManager({
                 key={g.id}
                 className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs ${
                   editingGroupId === g.id
-                    ? "border-cobalt bg-cobalt-soft"
+                    ? "border-coral bg-coral-soft"
                     : "border-border-hairline bg-canvas"
                 }`}
               >
@@ -413,7 +413,7 @@ export default function LeadershipManager({
                   <button
                     type="button"
                     onClick={() => loadGroupForEdit(g)}
-                    className="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-surface px-2.5 py-1 text-[11px] font-medium text-ink hover:border-cobalt hover:text-cobalt"
+                    className="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-surface px-2.5 py-1 text-[11px] font-medium text-ink hover:border-coral hover:text-coral"
                   >
                     <PencilSimple size={11} />
                     Edit
@@ -438,12 +438,12 @@ export default function LeadershipManager({
         ref={memberFormRef}
         onSubmit={handleSaveMember}
         className={`space-y-4 rounded-2xl border bg-surface p-6 ${
-          editingId ? "border-cobalt" : "border-border-hairline"
+          editingId ? "border-coral" : "border-border-hairline"
         }`}
       >
         <div className="flex items-center justify-between">
           <div>
-            <span className="meta-label text-cobalt">Leadership Roster</span>
+            <span className="meta-label text-coral">Leadership Roster</span>
             <h2 className="mt-1 font-display text-lg font-bold text-ink">
               {editingId
                 ? `Editing Leader: ${fullName}`
@@ -569,7 +569,7 @@ export default function LeadershipManager({
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border-hairline pt-4">
           <div className="flex flex-wrap items-center gap-4">
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-hairline bg-canvas px-4 py-2 text-xs font-medium text-ink hover:border-cobalt">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-hairline bg-canvas px-4 py-2 text-xs font-medium text-ink hover:border-coral">
               <UploadSimple size={14} weight="bold" />
               {uploading ? "Uploading WebP..." : "Upload Portrait (WebP)"}
               <input
@@ -597,7 +597,7 @@ export default function LeadershipManager({
           <button
             type="submit"
             disabled={savingMember || uploading}
-            className="rounded-full bg-cobalt px-6 py-2.5 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+            className="rounded-full bg-coral px-6 py-2.5 text-xs font-medium text-white hover:bg-coral-hover disabled:opacity-60"
           >
             {savingMember
               ? "Saving..."
@@ -614,12 +614,12 @@ export default function LeadershipManager({
           <div
             key={m.id}
             className={`flex items-center justify-between gap-4 rounded-2xl border bg-surface p-5 ${
-              editingId === m.id ? "border-cobalt" : "border-border-hairline"
+              editingId === m.id ? "border-coral" : "border-border-hairline"
             }`}
           >
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="meta-label text-[10px] text-cobalt">
+                <span className="meta-label text-[10px] text-coral">
                   {CATEGORY_LABEL[m.role_category]}
                 </span>
                 {m.leader_groups?.name && (
@@ -646,7 +646,7 @@ export default function LeadershipManager({
               <button
                 type="button"
                 onClick={() => loadMemberForEdit(m)}
-                className="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink hover:border-cobalt hover:text-cobalt"
+                className="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink hover:border-coral hover:text-coral"
               >
                 <PencilSimple size={12} />
                 Edit

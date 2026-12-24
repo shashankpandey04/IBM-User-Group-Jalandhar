@@ -30,13 +30,13 @@ async function TrackLeadsContent({
 
   return (
     <>
-      <div className="mt-10 flex flex-wrap items-center gap-2 border-y border-border-hairline py-5">
+      <div className="mt-8 flex flex-wrap items-center gap-2 border-y border-[#E8E3D9] py-4">
         <Link
           href="/track-leads"
-          className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+          className={`rounded-full border-[1.5px] px-4 py-1.5 text-xs font-bold transition-all ${
             !activeTrack
-              ? "border-cobalt bg-cobalt text-white"
-              : "border-border-hairline bg-surface text-ink-muted hover:text-ink"
+              ? "border-[#1A1918] bg-[#FFD866] text-[#2B2308] shadow-[2px_2px_0px_#1A1918]"
+              : "border-[#E5DFD5] bg-white text-[#5E5A54] hover:border-[#1A1918] hover:text-[#1A1918]"
           }`}
         >
           All Tracks
@@ -45,10 +45,10 @@ async function TrackLeadsContent({
           <Link
             key={t.id}
             href={`/track-leads?track=${t.id}`}
-            className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+            className={`rounded-full border-[1.5px] px-4 py-1.5 text-xs font-bold transition-all ${
               activeTrack === t.id
-                ? "border-cobalt bg-cobalt text-white"
-                : "border-border-hairline bg-surface text-ink-muted hover:text-ink"
+                ? "border-[#1A1918] bg-[#F05A3E] text-white shadow-[2px_2px_0px_#1A1918]"
+                : "border-[#E5DFD5] bg-white text-[#5E5A54] hover:border-[#1A1918] hover:text-[#1A1918]"
             }`}
           >
             {t.shortLabel}
@@ -57,23 +57,23 @@ async function TrackLeadsContent({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="bg-blueprint-dots mt-12 rounded-2xl border border-border-hairline bg-surface p-12 text-center">
-          <p className="font-display text-xl font-semibold text-ink">
+        <div className="mt-10 rounded-3xl border-[1.5px] border-dashed border-[#1A1918]/25 bg-white p-12 text-center">
+          <p className="font-display text-xl font-bold text-[#1A1918]">
             No Track Leads listed in this track yet.
           </p>
-          <p className="mt-2 text-sm text-ink-muted">
-            Interested in mentoring or speaking? Submit a proposal in the CFP.
+          <p className="mt-2 text-sm text-[#5E5A54]">
+            Interested in mentoring or speaking? Pitch a session in the CFP!
           </p>
           <Link
             href="/apply/cfp"
-            className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-cobalt px-5 py-2.5 text-xs font-medium text-white hover:bg-cobalt-hover"
+            className="mt-6 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#F05A3E] px-5 py-2.5 text-xs font-bold text-white shadow-[2px_2px_0px_#1A1918] hover:bg-[#D9482D]"
           >
             Call for Speakers
             <ArrowRight size={13} weight="bold" />
           </Link>
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((lead) => (
             <LeaderCard key={lead.id} member={lead} />
           ))}
@@ -89,25 +89,25 @@ export default function TrackLeadsPage({
   searchParams: Promise<{ track?: string }>;
 }) {
   return (
-    <section className="bg-canvas py-16 md:py-24">
-      <div className="mx-auto max-w-7xl px-6 md:px-10">
+    <section className="bg-[#FAF8F5] py-12 md:py-16">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="meta-label text-cobalt">
+            <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#D7F0E0] px-3 py-1 text-xs font-bold text-[#19472B] -rotate-1 shadow-[2px_2px_0px_#1A1918]">
               Technical Programming
             </span>
-            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+            <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#1A1918] sm:text-5xl">
               Track Leads
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-ink-muted">
-              Practitioners curating hands-on workshops, code reviews, and
-              speaker lineups across our four technical tracks.
+            <p className="mt-3 text-sm leading-relaxed text-[#5E5A54] sm:text-base">
+              The folks curating hands-on workshops, code reviews, and speaker
+              lineups across our four tracks.
             </p>
           </div>
 
           <Link
             href="/campus#directory"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border-hairline bg-surface px-5 py-2.5 text-xs font-medium text-ink transition-colors hover:border-cobalt hover:text-cobalt"
+            className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-white px-5 py-2.5 text-xs font-bold text-[#1A1918] shadow-[2px_2px_0px_#1A1918] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#FFD866]"
           >
             View Campus Leads
             <ArrowRight size={13} weight="bold" />
@@ -116,11 +116,11 @@ export default function TrackLeadsPage({
 
         <Suspense
           fallback={
-            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="h-60 animate-pulse rounded-2xl border border-border-hairline bg-surface"
+                  className="h-60 animate-pulse rounded-2xl border border-[#E5DFD5] bg-white"
                 />
               ))}
             </div>

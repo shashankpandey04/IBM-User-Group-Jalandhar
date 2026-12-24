@@ -67,7 +67,7 @@ async function ManageContent({
         </p>
         <Link
           href="/dashboard"
-          className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-cobalt px-5 py-2 text-xs font-medium text-white"
+          className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-coral px-5 py-2 text-xs font-medium text-white"
         >
           Back to Portal
         </Link>
@@ -151,11 +151,11 @@ export default function CampusManagePage({
   searchParams: Promise<{ group?: string }>;
 }) {
   return (
-    <section className="bg-mist/60 py-10 md:py-14">
-      <div className="mx-auto max-w-6xl px-6 md:px-10">
+    <section className="bg-[#FAF8F5] py-10 md:py-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Link
           href="/dashboard"
-          className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink"
+          className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD5] bg-white px-4 py-1.5 text-xs font-bold text-[#1A1918] hover:border-[#1A1918]"
         >
           <ArrowLeft size={14} weight="bold" />
           Back to Member Portal
@@ -163,7 +163,7 @@ export default function CampusManagePage({
 
         <Suspense
           fallback={
-            <div className="h-72 animate-pulse rounded-2xl border border-border-hairline bg-surface" />
+            <div className="h-72 animate-pulse rounded-3xl border border-[#E5DFD5] bg-white" />
           }
         >
           <ManageContent searchParams={searchParams} />

@@ -212,12 +212,12 @@ export default function FormsManager({
         ref={creatorRef}
         onSubmit={handleSave}
         className={`space-y-5 rounded-2xl border bg-surface p-6 ${
-          isEdit ? "border-cobalt" : "border-border-hairline"
+          isEdit ? "border-coral" : "border-border-hairline"
         }`}
       >
         <div className="flex items-center justify-between">
           <div>
-            <span className="meta-label text-cobalt">Application Creator</span>
+            <span className="meta-label text-coral">Application Creator</span>
             <h2 className="mt-1 font-display text-lg font-bold text-ink">
               {isEdit ? `Editing Form: ${type}` : "Create New Application Form"}
             </h2>
@@ -345,7 +345,7 @@ export default function FormsManager({
             <button
               type="button"
               onClick={addField}
-              className="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-canvas px-3 py-1 text-xs font-medium text-ink hover:border-cobalt"
+              className="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-canvas px-3 py-1 text-xs font-medium text-ink hover:border-coral"
             >
               <Plus size={12} weight="bold" />
               Add Field
@@ -449,7 +449,7 @@ export default function FormsManager({
         <button
           type="submit"
           disabled={saving}
-          className="rounded-full bg-cobalt px-6 py-2.5 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+          className="rounded-full bg-coral px-6 py-2.5 text-xs font-medium text-white hover:bg-coral-hover disabled:opacity-60"
         >
           {saving
             ? "Saving..."
@@ -466,13 +466,13 @@ export default function FormsManager({
             key={f.type}
             className={`flex flex-col justify-between rounded-2xl border bg-surface p-5 ${
               type === f.type && isEdit
-                ? "border-cobalt"
+                ? "border-coral"
                 : "border-border-hairline"
             }`}
           >
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="meta-label text-[10px] text-cobalt">
+                <span className="meta-label text-[10px] text-coral">
                   {f.type}
                 </span>
                 <span
@@ -510,7 +510,7 @@ export default function FormsManager({
               <button
                 type="button"
                 onClick={() => loadForEdit(f)}
-                className="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink hover:border-cobalt hover:text-cobalt"
+                className="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink hover:border-coral hover:text-coral"
               >
                 <PencilSimple size={12} />
                 Edit

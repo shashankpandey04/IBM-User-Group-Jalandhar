@@ -190,7 +190,7 @@ export default function SpeakersManager({
         />
 
         <div className="flex flex-wrap items-center gap-4">
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-hairline bg-canvas px-4 py-2 text-xs font-medium text-ink hover:border-cobalt">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-hairline bg-canvas px-4 py-2 text-xs font-medium text-ink hover:border-coral">
             <UploadSimple size={15} weight="bold" />
             {uploading ? "Uploading WebP..." : "Upload Photo (WebP 600px)"}
             <input
@@ -210,7 +210,7 @@ export default function SpeakersManager({
         <button
           type="submit"
           disabled={saving || uploading}
-          className="rounded-full bg-cobalt px-6 py-2.5 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+          className="rounded-full bg-coral px-6 py-2.5 text-xs font-medium text-white hover:bg-coral-hover disabled:opacity-60"
         >
           {saving ? "Saving..." : editingId ? "Update Speaker" : "Add Speaker"}
         </button>
@@ -223,7 +223,7 @@ export default function SpeakersManager({
             className="flex items-center justify-between gap-4 rounded-2xl border border-border-hairline bg-surface p-5"
           >
             <div className="min-w-0">
-              <span className="meta-label text-[10px] text-cobalt">
+              <span className="meta-label text-[10px] text-coral">
                 {sp.track}
               </span>
               <h3 className="mt-1 truncate font-display text-base font-bold text-ink">
@@ -239,7 +239,7 @@ export default function SpeakersManager({
               <button
                 type="button"
                 onClick={() => loadForEdit(sp)}
-                className="rounded-full border border-border-hairline bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink hover:border-cobalt"
+                className="rounded-full border border-border-hairline bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink hover:border-coral"
               >
                 Edit
               </button>

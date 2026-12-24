@@ -9,19 +9,19 @@
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 
-  --color-canvas: #fafaf8;
+  --color-canvas: #faf8f5;
   --color-surface: #ffffff;
-  --color-mist: #f2f4f7;
-  --color-border-hairline: #e4e4e0;
-  --color-border-strong: #d0d0c9;
+  --color-mist: #f3efe8;
+  --color-border-hairline: #e8e3d9;
+  --color-border-strong: #d8d1c4;
 
-  --color-ink: #0d1117;
-  --color-ink-muted: #57606a;
-  --color-ink-subtle: #8b949e;
+  --color-ink: #1a1918;
+  --color-ink-muted: #5e5a54;
+  --color-ink-subtle: #8b857c;
 
-  --color-cobalt: #0f62fe;
-  --color-cobalt-hover: #0353e9;
-  --color-cobalt-soft: #edf5ff;
+  --color-coral: #f05a3e;
+  --color-coral-hover: #d9482d;
+  --color-coral-soft: #fff0ec;
 
   --color-track-ai: #6929c4;
   --color-track-ai-soft: #f6f2ff;
@@ -66,8 +66,8 @@
   }
 
   ::selection {
-    background-color: var(--color-cobalt-soft);
-    color: var(--color-cobalt);
+    background-color: var(--color-coral-soft);
+    color: var(--color-coral);
   }
   * {
     @apply border-border outline-ring/50;

@@ -15,7 +15,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-[calc(100dvh-4rem)] flex-col bg-mist/60 lg:flex-row">
+    <div className="flex min-h-[calc(100dvh-4rem)] flex-col bg-[#FAF8F5] lg:flex-row">
       <AdminNav
         role={session.profile.role}
         fullName={session.profile.full_name}

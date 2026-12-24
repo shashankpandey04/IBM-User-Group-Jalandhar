@@ -48,22 +48,22 @@ export default function ApplyFormClient({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-5">
       {error && (
-        <div className="rounded-xl border border-track-cloud/30 bg-track-cloud-soft px-4 py-3 text-xs font-medium text-track-cloud">
+        <div className="rounded-2xl border border-[#da1e28]/30 bg-[#fff1f1] px-4 py-3 text-xs font-semibold text-[#da1e28]">
           {error}
         </div>
       )}
 
       {includeTrack && (
         <div>
-          <label className="meta-label block text-ink-muted">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5A54]">
             Primary Technical Track
           </label>
           <select
             value={track}
             onChange={(e) => setTrack(e.target.value as TrackId)}
-            className="mt-2 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink focus:border-cobalt focus:outline-none"
+            className="mt-2 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] focus:border-[#F05A3E] focus:outline-none"
           >
             {TRACK_LIST.map((t) => (
               <option key={t.id} value={t.id}>
@@ -76,7 +76,7 @@ export default function ApplyFormClient({
 
       {fields.map((field) => (
         <div key={field.name}>
-          <label className="meta-label block text-ink-muted">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#5E5A54]">
             {field.label}
           </label>
           {field.type === "textarea" ? (
@@ -91,7 +91,7 @@ export default function ApplyFormClient({
                   [field.name]: e.target.value,
                 }))
               }
-              className="mt-2 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:outline-none"
+              className="mt-2 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] placeholder:text-[#8B857C] focus:border-[#F05A3E] focus:outline-none"
             />
           ) : field.type === "select" ? (
             <select
@@ -103,7 +103,7 @@ export default function ApplyFormClient({
                   [field.name]: e.target.value,
                 }))
               }
-              className="mt-2 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink focus:border-cobalt focus:outline-none"
+              className="mt-2 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] focus:border-[#F05A3E] focus:outline-none"
             >
               <option value="">
                 {field.placeholder || "Select an option"}
@@ -126,7 +126,7 @@ export default function ApplyFormClient({
                   [field.name]: e.target.value,
                 }))
               }
-              className="mt-2 w-full rounded-xl border border-border-hairline bg-canvas px-4 py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:border-cobalt focus:outline-none"
+              className="mt-2 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] placeholder:text-[#8B857C] focus:border-[#F05A3E] focus:outline-none"
             />
           )}
         </div>
@@ -135,7 +135,7 @@ export default function ApplyFormClient({
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center gap-2 rounded-full bg-cobalt px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-cobalt-hover disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#1A1918] bg-[#F05A3E] px-6 py-3 text-sm font-bold text-white shadow-[3px_3px_0px_#1A1918] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#D9482D] disabled:opacity-60"
       >
         <PaperPlaneTilt size={16} weight="bold" />
         {submitting ? "Submitting..." : "Submit Application"}

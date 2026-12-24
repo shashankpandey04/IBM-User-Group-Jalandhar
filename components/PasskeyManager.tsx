@@ -112,11 +112,13 @@ export default function PasskeyManager() {
   };
 
   return (
-    <div className="rounded-2xl border border-border-hairline bg-surface p-6">
+    <div className="rounded-3xl border-[1.5px] border-[#1A1918] bg-white p-6 shadow-[4px_4px_0px_#1A1918]">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <span className="meta-label text-cobalt">Account Security</span>
-          <h2 className="mt-1 font-display text-lg font-bold tracking-tight text-ink">
+          <span className="inline-flex rounded-full bg-[#FFD866] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#2B2308]">
+            Account Security
+          </span>
+          <h2 className="mt-1.5 font-display text-lg font-extrabold tracking-tight text-[#1A1918]">
             Passkeys (WebAuthn)
           </h2>
         </div>
@@ -125,34 +127,34 @@ export default function PasskeyManager() {
           type="button"
           onClick={handleRegister}
           disabled={busy}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-cobalt px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-cobalt-hover disabled:opacity-60"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#F05A3E] px-3.5 py-1.5 text-xs font-bold text-white shadow-[2px_2px_0px_#1A1918] transition-all hover:bg-[#D9482D] disabled:opacity-60"
         >
           <Plus size={13} weight="bold" />
           {busy ? "Working..." : "Add Passkey"}
         </button>
       </div>
 
-      <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+      <p className="mt-2 text-xs leading-relaxed text-[#5E5A54]">
         Use biometrics or a security key for one-tap sign-in.
       </p>
 
       {error && (
-        <div className="mt-4 rounded-xl border border-track-cloud/30 bg-track-cloud-soft px-3.5 py-2.5 text-xs font-medium text-track-cloud">
+        <div className="mt-4 rounded-2xl border border-[#da1e28]/30 bg-[#fff1f1] px-3.5 py-2.5 text-xs font-semibold text-[#da1e28]">
           {error}
         </div>
       )}
 
       {notice && (
-        <div className="mt-4 rounded-xl border border-track-oss/30 bg-track-oss-soft px-3.5 py-2.5 text-xs font-medium text-track-oss">
+        <div className="mt-4 rounded-2xl border border-[#19472B]/30 bg-[#D7F0E0] px-3.5 py-2.5 text-xs font-semibold text-[#19472B]">
           {notice}
         </div>
       )}
 
       <div className="mt-5">
         {loading ? (
-          <div className="h-14 animate-pulse rounded-xl bg-canvas" />
+          <div className="h-14 animate-pulse rounded-xl bg-[#FAF8F5]" />
         ) : passkeys.length === 0 ? (
-          <div className="rounded-xl border border-border-hairline bg-canvas px-4 py-3.5 text-xs text-ink-muted">
+          <div className="rounded-2xl border border-[#E5DFD5] bg-[#FAF8F5] px-4 py-3.5 text-xs text-[#5E5A54]">
             No passkeys registered yet.
           </div>
         ) : (
@@ -160,13 +162,13 @@ export default function PasskeyManager() {
             {passkeys.map((pk) => (
               <div
                 key={pk.id}
-                className="flex items-center justify-between gap-2 rounded-xl border border-border-hairline bg-canvas px-3.5 py-2.5"
+                className="flex items-center justify-between gap-2 rounded-2xl border border-[#E5DFD5] bg-[#FAF8F5] px-3.5 py-2.5"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Fingerprint
                     size={16}
                     weight="duotone"
-                    className="shrink-0 text-cobalt"
+                    className="shrink-0 text-[#F05A3E]"
                   />
                   {editingId === pk.id ? (
                     <div className="flex items-center gap-1.5">
@@ -174,30 +176,30 @@ export default function PasskeyManager() {
                         value={friendlyName}
                         onChange={(e) => setFriendlyName(e.target.value)}
                         placeholder="Device name"
-                        className="w-28 rounded-lg border border-border-hairline bg-surface px-2 py-1 text-xs text-ink focus:border-cobalt focus:outline-none"
+                        className="w-28 rounded-lg border border-[#E5DFD5] bg-white px-2 py-1 text-xs text-[#1A1918] focus:border-[#F05A3E] focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => handleRename(pk.id)}
                         disabled={busy}
-                        className="rounded-full bg-cobalt px-2.5 py-1 text-[10px] font-medium text-white"
+                        className="rounded-full bg-[#F05A3E] px-2.5 py-1 text-[10px] font-bold text-white"
                       >
                         Save
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="text-[10px] text-ink-muted hover:text-ink"
+                        className="text-[10px] font-semibold text-[#5E5A54] hover:text-[#1A1918]"
                       >
                         Cancel
                       </button>
                     </div>
                   ) : (
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-ink">
+                      <p className="truncate text-xs font-bold text-[#1A1918]">
                         {pk.friendly_name || "Registered Passkey"}
                       </p>
-                      <p className="font-mono text-[10px] text-ink-subtle">
+                      <p className="font-mono text-[10px] text-[#8B857C]">
                         {new Date(pk.created_at).toLocaleDateString("en-IN")}
                       </p>
                     </div>
@@ -213,7 +215,7 @@ export default function PasskeyManager() {
                         setFriendlyName(pk.friendly_name ?? "");
                       }}
                       title="Rename passkey"
-                      className="rounded-full border border-border-hairline bg-surface p-1.5 text-ink-muted hover:border-cobalt hover:text-cobalt"
+                      className="rounded-full border border-[#E5DFD5] bg-white p-1.5 text-[#5E5A54] hover:border-[#1A1918] hover:text-[#1A1918]"
                     >
                       <PencilSimple size={12} />
                     </button>
@@ -222,7 +224,7 @@ export default function PasskeyManager() {
                       onClick={() => handleDelete(pk.id)}
                       disabled={busy}
                       title="Delete passkey"
-                      className="rounded-full border border-track-cloud/30 bg-track-cloud-soft p-1.5 text-track-cloud hover:opacity-80"
+                      className="rounded-full border border-[#da1e28]/30 bg-[#fff1f1] p-1.5 text-[#da1e28] hover:opacity-80"
                     >
                       <Trash size={12} />
                     </button>

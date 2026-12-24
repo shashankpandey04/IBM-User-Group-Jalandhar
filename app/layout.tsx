@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Suspense } from "react";
 import { cn } from "@/lib/utils";
@@ -7,7 +7,7 @@ import AnnouncementBanner from "@/components/AnnouncementBanner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const plusJakartaSans = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-plus-jakarta-sans",
   weight: ["500", "600", "700", "800"],
@@ -30,7 +30,7 @@ const jetbrainsMono = JetBrains_Mono({
 const SITE_URL = "https://ibmjalandhar.vercel.app";
 
 export const viewport: Viewport = {
-  themeColor: "#fafaf8",
+  themeColor: "#FAF8F5",
   width: "device-width",
   initialScale: 1,
 };
@@ -116,7 +116,7 @@ export default function RootLayout({
         jetbrainsMono.variable
       )}
     >
-      <body className="flex min-h-full flex-col bg-canvas font-sans text-ink selection:bg-cobalt-soft selection:text-cobalt">
+      <body className="flex min-h-full flex-col bg-[#FAF8F5] font-sans text-[#1A1918] selection:bg-[#FFF0EC] selection:text-[#F05A3E]">
         <Suspense fallback={null}>
           <AnnouncementBanner />
         </Suspense>
