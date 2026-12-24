@@ -119,13 +119,21 @@ async function DashboardContent({
                 Edit Profile
               </Link>
               {(profile.role === "campus_lead" || profile.role === "admin") && (
-                <Link
-                  href="/apply/event_pitch"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-cobalt px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-cobalt-hover"
-                >
-                  <Lightbulb size={15} weight="duotone" />
-                  Pitch Campus Event
-                </Link>
+                <>
+                  <Link
+                    href="/campus/manage"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-cobalt px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-cobalt-hover"
+                  >
+                    Manage Campus Group
+                  </Link>
+                  <Link
+                    href="/apply/event_pitch"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-cobalt/30 bg-cobalt-soft px-5 py-2.5 text-xs font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
+                  >
+                    <Lightbulb size={15} weight="duotone" />
+                    Pitch Campus Event
+                  </Link>
+                </>
               )}
               {(profile.role === "admin" || profile.role === "track_lead") && (
                 <Link

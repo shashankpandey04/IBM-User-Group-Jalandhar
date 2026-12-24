@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   getEventsByHostGroup,
+  getGroupApplicationForms,
   getGroupMembers,
   getLeaderGroupBySlug,
 } from "@/lib/data";
@@ -36,13 +37,19 @@ async function GroupDetailLoader({
     notFound();
   }
 
-  const [leads, events] = await Promise.all([
+  const [leads, events, groupForms] = await Promise.all([
     getGroupMembers(group.id),
     getEventsByHostGroup(group.id),
+    getGroupApplicationForms(group.id),
   ]);
 
   return (
-    <CampusGroupDetailClient group={group} leads={leads} events={events} />
+    <CampusGroupDetailClient
+      group={group}
+      leads={leads}
+      events={events}
+      forms={groupForms}
+    />
   );
 }
 

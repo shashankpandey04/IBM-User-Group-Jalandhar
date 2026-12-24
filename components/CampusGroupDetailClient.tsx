@@ -15,7 +15,12 @@ import {
   UsersThree,
 } from "@phosphor-icons/react";
 import TrackBadge from "@/components/TrackBadge";
-import type { EventItem, LeaderGroup, LeadershipMember } from "@/lib/types";
+import type {
+  ApplicationFormConfig,
+  EventItem,
+  LeaderGroup,
+  LeadershipMember,
+} from "@/lib/types";
 
 type GroupTab = "about" | "events" | "organizers";
 
@@ -43,10 +48,12 @@ export default function CampusGroupDetailClient({
   group,
   leads,
   events,
+  forms = [],
 }: {
   group: LeaderGroup;
   leads: LeadershipMember[];
   events: EventItem[];
+  forms?: ApplicationFormConfig[];
 }) {
   const [activeTab, setActiveTab] = useState<GroupTab>("about");
   const [copied, setCopied] = useState(false);
@@ -277,6 +284,41 @@ export default function CampusGroupDetailClient({
                       `${group.name} is a student-led campus chapter of IBM User Group Jalandhar, bringing together curious builders for hands-on labs, study jams, and open engineering sessions.`}
                   </p>
                 </div>
+
+                {forms.length > 0 && (
+                  <div className="rounded-2xl border border-border-hairline bg-surface p-6 md:p-8">
+                    <span className="meta-label text-cobalt">
+                      Join This Chapter
+                    </span>
+                    <h3 className="mt-1.5 font-display text-xl font-bold text-ink">
+                      Open Campus Applications
+                    </h3>
+                    <div className="mt-4 space-y-3">
+                      {forms.map((f) => (
+                        <div
+                          key={f.type}
+                          className="flex flex-col justify-between gap-3 rounded-xl border border-border-hairline bg-canvas p-4 sm:flex-row sm:items-center"
+                        >
+                          <div>
+                            <p className="font-display text-sm font-bold text-ink">
+                              {f.title}
+                            </p>
+                            <p className="mt-0.5 text-xs text-ink-muted">
+                              {f.description}
+                            </p>
+                          </div>
+                          <Link
+                            href={`/apply/${f.type}`}
+                            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-cobalt px-4 py-2 text-xs font-medium text-white hover:bg-cobalt-hover"
+                          >
+                            Apply
+                            <ArrowUpRight size={12} weight="bold" />
+                          </Link>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {upcomingEvents.length > 0 && (
                   <div>

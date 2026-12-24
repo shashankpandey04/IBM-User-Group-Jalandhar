@@ -630,3 +630,116 @@ alter table public.applications
 
 alter table public.applications
   add constraint applications_form_type_user_id_key unique (form_type, user_id);
+
+-- ----------------------------------------------------------------------------
+-- 15. Campus Lead Group Management & Group-Based Volunteers/Core Team
+-- ----------------------------------------------------------------------------
+-- Remove regional volunteer form (moved to group-based volunteers)
+delete from public.application_forms where type = 'volunteer';
+
+-- Expand leadership_members categories to include core_team & volunteer
+alter table public.leadership_members
+  drop constraint if exists leadership_members_role_category_check;
+
+alter table public.leadership_members
+  add constraint leadership_members_role_category_check
+  check (
+    role_category in (
+      'leadership',
+      'track_lead',
+      'campus_lead',
+      'core_team',
+      'volunteer'
+    )
+  );
+
+-- Helper: resolve the campus_lead's assigned group_id
+create or replace function public.current_user_group_id()
+returns uuid
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select group_id
+  from public.leadership_members
+  where profile_id = auth.uid()
+    and role_category = 'campus_lead'
+    and group_id is not null
+  limit 1;
+$$;
+
+-- Allow campus_lead to update their own group
+create policy "Campus leads can update their own group"
+  on public.leader_groups for update
+  using (id = public.current_user_group_id())
+  with check (id = public.current_user_group_id());
+
+-- Allow campus_lead to manage core_team & volunteer members in their own group
+create policy "Campus leads can manage their group team"
+  on public.leadership_members for all
+  using (
+    public.current_user_role() = 'campus_lead'
+    and group_id = public.current_user_group_id()
+    and role_category in ('core_team', 'volunteer')
+  )
+  with check (
+    public.current_user_role() = 'campus_lead'
+    and group_id = public.current_user_group_id()
+    and role_category in ('core_team', 'volunteer')
+  );
+
+-- Group-scoped application forms
+alter table public.application_forms
+  add column if not exists group_id uuid references public.leader_groups(id) on delete cascade;
+
+create index if not exists idx_application_forms_group on public.application_forms (group_id);
+
+create policy "Campus leads can manage their group forms"
+  on public.application_forms for all
+  using (
+    public.current_user_role() = 'campus_lead'
+    and group_id = public.current_user_group_id()
+  )
+  with check (
+    public.current_user_role() = 'campus_lead'
+    and group_id = public.current_user_group_id()
+  );
+
+-- Allow campus_lead to view and review applications for their group's forms
+create policy "Campus leads can view their group applications"
+  on public.applications for select
+  using (
+    public.current_user_role() = 'campus_lead'
+    and exists (
+      select 1 from public.application_forms f
+      where f.type = form_type
+        and f.group_id = public.current_user_group_id()
+    )
+  );
+
+create policy "Campus leads can review their group applications"
+  on public.applications for update
+  using (
+    public.current_user_role() = 'campus_lead'
+    and exists (
+      select 1 from public.application_forms f
+      where f.type = form_type
+        and f.group_id = public.current_user_group_id()
+    )
+  );
+
+-- Allow campus_lead to upload images in public-assets
+create policy "Campus leads can upload public-assets"
+  on storage.objects for insert
+  with check (
+    bucket_id = 'public-assets'
+    and public.current_user_role() = 'campus_lead'
+  );
+
+create policy "Campus leads can update public-assets"
+  on storage.objects for update
+  using (
+    bucket_id = 'public-assets'
+    and public.current_user_role() = 'campus_lead'
+  );

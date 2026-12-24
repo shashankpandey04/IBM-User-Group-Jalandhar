@@ -117,6 +117,7 @@ export interface ApplicationFormConfig {
   show_on_public: boolean;
   show_on_dashboard: boolean;
   include_track: boolean;
+  group_id?: string | null;
   fields: FormFieldSpec[];
   updated_at: string;
 }
@@ -173,7 +174,12 @@ export interface AnnouncementBannerSetting {
   link_url?: string;
 }
 
-export type LeaderCategory = "leadership" | "track_lead" | "campus_lead";
+export type LeaderCategory =
+  | "leadership"
+  | "track_lead"
+  | "campus_lead"
+  | "core_team"
+  | "volunteer";
 
 export interface LeaderGroup {
   id: string;

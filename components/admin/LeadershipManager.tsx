@@ -27,6 +27,8 @@ const CATEGORY_LABEL: Record<LeaderCategory, string> = {
   leadership: "Core Leadership Team",
   track_lead: "Track Lead",
   campus_lead: "Campus Lead",
+  core_team: "Group Core Team",
+  volunteer: "Group Volunteer",
 };
 
 interface UserOption {

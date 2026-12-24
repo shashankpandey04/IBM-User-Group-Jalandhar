@@ -142,7 +142,7 @@ export async function getApplicationForms(): Promise<ApplicationFormConfig[]> {
   const { data, error } = await supabase
     .from("application_forms")
     .select(
-      "type, title, description, is_open, allowed_roles, show_on_public, show_on_dashboard, include_track, fields, updated_at"
+      "type, title, description, is_open, allowed_roles, show_on_public, show_on_dashboard, include_track, group_id, fields, updated_at"
     )
     .order("type", { ascending: true });
 
@@ -163,7 +163,7 @@ export async function getApplicationFormByType(
   const { data, error } = await supabase
     .from("application_forms")
     .select(
-      "type, title, description, is_open, allowed_roles, show_on_public, show_on_dashboard, include_track, fields, updated_at"
+      "type, title, description, is_open, allowed_roles, show_on_public, show_on_dashboard, include_track, group_id, fields, updated_at"
     )
     .eq("type", type)
     .maybeSingle();
@@ -331,4 +331,27 @@ export async function getEventsByHostGroup(
 
   if (error || !data) return [];
   return data as unknown as EventItem[];
+}
+
+export async function getGroupApplicationForms(
+  groupId: string
+): Promise<ApplicationFormConfig[]> {
+  "use cache";
+  cacheTag("forms");
+  cacheLife("minutes");
+
+  const supabase = createPublicClient();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase
+    .from("application_forms")
+    .select(
+      "type, title, description, is_open, allowed_roles, show_on_public, show_on_dashboard, include_track, group_id, fields, updated_at"
+    )
+    .eq("group_id", groupId)
+    .eq("is_open", true)
+    .order("type", { ascending: true });
+
+  if (error || !data) return [];
+  return data as ApplicationFormConfig[];
 }

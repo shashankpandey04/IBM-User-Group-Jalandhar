@@ -27,7 +27,7 @@ async function ApplyHubContent() {
     getCurrentUserWithProfile(),
   ]);
 
-  const forms = allForms.filter((f) => f.show_on_public);
+  const forms = allForms.filter((f) => f.show_on_public && !f.group_id);
   const userRole = session?.profile.role ?? null;
 
   let myApps: ApplicationRecord[] = [];
