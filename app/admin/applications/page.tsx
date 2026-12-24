@@ -3,9 +3,10 @@ import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import ApplicationsManager from "@/components/admin/ApplicationsManager";
+import { APPLICATION_STAGES } from "@/lib/application-stages";
 import type { ApplicationRecord } from "@/lib/types";
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 25;
 
 async function ApplicationsContent({
   searchParams,
@@ -25,7 +26,7 @@ async function ApplicationsContent({
   let query = supabase
     .from("applications")
     .select(
-      "id, form_type, user_id, track, status, payload, reviewer_notes, reviewed_by, reviewed_at, created_at, profiles!applications_user_id_fkey(full_name, email, avatar_url, github_url)",
+      "id, form_type, user_id, track, status, payload, reviewer_notes, reviewed_by, reviewed_at, timeline, created_at, profiles!applications_user_id_fkey(full_name, email, avatar_url, github_url)",
       { count: "exact" }
     )
     .order("created_at", { ascending: false })
@@ -37,45 +38,73 @@ async function ApplicationsContent({
   if (sp.type) query = query.eq("form_type", sp.type);
   if (sp.status) query = query.eq("status", sp.status);
 
-  const { data, count } = await query;
+  const [{ data, count }, { data: formsData }] = await Promise.all([
+    query,
+    supabase
+      .from("application_forms")
+      .select("type, title")
+      .order("type", { ascending: true }),
+  ]);
+
   const applications = (data ?? []) as unknown as ApplicationRecord[];
+  const forms = (formsData ?? []) as { type: string; title: string }[];
   const totalPages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE));
 
   return (
-    <>
-      <div className="flex flex-wrap gap-2">
-        {["", "campus_lead", "event_pitch", "cfp", "volunteer"].map((t) => (
-          <Link
-            key={t || "all"}
-            href={`/admin/applications${t ? `?type=${t}` : ""}`}
-            className={`rounded-full border px-3 py-1 text-xs font-medium ${
-              (sp.type ?? "") === t
-                ? "border-cobalt bg-cobalt text-white"
-                : "border-border-hairline bg-surface text-ink-muted hover:text-ink"
-            }`}
-          >
-            {t ? t.replace("_", " ") : "All Forms"}
-          </Link>
-        ))}
+    <div className="space-y-5">
+      {/* Dynamic Form Type Filter */}
+      <div className="flex flex-wrap items-center gap-2">
+        <Link
+          href={`/admin/applications${sp.status ? `?status=${sp.status}` : ""}`}
+          className={`rounded-full border px-3 py-1 text-xs font-medium ${
+            !(sp.type ?? "")
+              ? "border-cobalt bg-cobalt text-white"
+              : "border-border-hairline bg-surface text-ink-muted hover:text-ink"
+          }`}
+        >
+          All Forms
+        </Link>
+        {forms.map((f) => {
+          const params = new URLSearchParams();
+          params.set("type", f.type);
+          if (sp.status) params.set("status", sp.status);
+          return (
+            <Link
+              key={f.type}
+              href={`/admin/applications?${params.toString()}`}
+              className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                sp.type === f.type
+                  ? "border-cobalt bg-cobalt text-white"
+                  : "border-border-hairline bg-surface text-ink-muted hover:text-ink"
+              }`}
+            >
+              {f.title}
+            </Link>
+          );
+        })}
       </div>
 
+      {/* Stage Filter Chips */}
       <div className="flex flex-wrap gap-2">
-        {["", "submitted", "under_review", "approved", "rejected"].map((st) => {
+        {[
+          { id: "", label: "All Stages" },
+          ...APPLICATION_STAGES.map((s) => ({ id: s.id, label: s.label })),
+        ].map((st) => {
           const params = new URLSearchParams();
           if (sp.type) params.set("type", sp.type);
-          if (st) params.set("status", st);
+          if (st.id) params.set("status", st.id);
           const qs = params.toString();
           return (
             <Link
-              key={st || "all-st"}
+              key={st.id || "all-st"}
               href={`/admin/applications${qs ? `?${qs}` : ""}`}
-              className={`rounded-full border px-3 py-1 text-xs font-medium capitalize ${
-                (sp.status ?? "") === st
+              className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                (sp.status ?? "") === st.id
                   ? "border-ink bg-ink text-white"
                   : "border-border-hairline bg-surface text-ink-muted hover:text-ink"
               }`}
             >
-              {st ? st.replace("_", " ") : "All Statuses"}
+              {st.label}
             </Link>
           );
         })}
@@ -108,7 +137,7 @@ async function ApplicationsContent({
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }
 
@@ -122,7 +151,7 @@ export default function AdminApplicationsPage({
       <div>
         <span className="meta-label text-cobalt">Review Queue</span>
         <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink">
-          Applications
+          Application Management
         </h1>
       </div>
 

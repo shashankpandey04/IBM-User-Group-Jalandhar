@@ -601,3 +601,32 @@ alter table public.events
   add column if not exists host_group_id uuid references public.leader_groups(id) on delete set null;
 
 create index if not exists idx_events_host_group on public.events (host_group_id);
+
+-- ----------------------------------------------------------------------------
+-- 14. Multi-Stage Applications, Timeline & Duplicate Submission Prevention
+-- ----------------------------------------------------------------------------
+alter table public.applications
+  drop constraint if exists applications_status_check;
+
+alter table public.applications
+  add constraint applications_status_check
+  check (
+    status in (
+      'submitted',
+      'under_review',
+      'technical',
+      'interview',
+      'shortlisted',
+      'approved',
+      'rejected'
+    )
+  );
+
+alter table public.applications
+  add column if not exists timeline jsonb not null default '[]'::jsonb;
+
+alter table public.applications
+  drop constraint if exists applications_form_type_user_id_key;
+
+alter table public.applications
+  add constraint applications_form_type_user_id_key unique (form_type, user_id);

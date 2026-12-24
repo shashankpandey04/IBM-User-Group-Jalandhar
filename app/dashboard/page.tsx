@@ -6,29 +6,23 @@ import {
   ArrowRight,
   CalendarBlank,
   CheckCircle,
-  Clock,
   Lightbulb,
   MicrophoneStage,
   ShieldCheck,
-  XCircle,
 } from "@phosphor-icons/react/dist/ssr";
 import { requireUser } from "@/lib/auth";
 import { getApplicationForms } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import PasskeyManager from "@/components/PasskeyManager";
 import SpotlightCard from "@/components/SpotlightCard";
-import type { ApplicationRecord, ApplicationStatus } from "@/lib/types";
+import ApplicationTimeline from "@/components/ApplicationTimeline";
+import { STAGE_MAP } from "@/lib/application-stages";
+import type { ApplicationRecord } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Member Portal",
-};
-
-const STATUS_STYLE: Record<ApplicationStatus, string> = {
-  submitted: "bg-cobalt-soft text-cobalt border-cobalt/20",
-  under_review:
-    "bg-track-quantum-soft text-track-quantum border-track-quantum/20",
-  approved: "bg-track-oss-soft text-track-oss border-track-oss/20",
-  rejected: "bg-track-cloud-soft text-track-cloud border-track-cloud/20",
+  description:
+    "Manage your profile, Passkeys, and track your IBM User Group Jalandhar application stages.",
 };
 
 async function DashboardContent({
@@ -47,7 +41,7 @@ async function DashboardContent({
     supabase
       .from("applications")
       .select(
-        "id, form_type, track, status, payload, reviewer_notes, reviewed_at, created_at"
+        "id, form_type, track, status, payload, reviewer_notes, timeline, reviewed_at, created_at"
       )
       .eq("user_id", profile.id)
       .order("created_at", { ascending: false }),
@@ -229,81 +223,83 @@ async function DashboardContent({
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                  {applications.map((app) => (
-                    <SpotlightCard
-                      key={app.id}
-                      spotlightColor="rgba(15, 98, 254, 0.05)"
-                      className="flex flex-col justify-between rounded-2xl border border-border-hairline bg-surface p-6"
-                    >
-                      <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span className="meta-label text-ink">
-                              {app.form_type.replace("_", " ")}
-                            </span>
-                            {app.track && (
-                              <span className="meta-label rounded-full border border-border-hairline bg-canvas px-2 py-0.5 text-[10px] text-ink-muted">
-                                {app.track}
+                  {applications.map((app) => {
+                    const st = STAGE_MAP[app.status] ?? STAGE_MAP.submitted;
+                    return (
+                      <SpotlightCard
+                        key={app.id}
+                        spotlightColor="rgba(15, 98, 254, 0.05)"
+                        className="flex flex-col justify-between rounded-2xl border border-border-hairline bg-surface p-6"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <span className="meta-label text-ink">
+                                {app.form_type.replace(/_/g, " ")}
                               </span>
-                            )}
-                          </div>
-
-                          <span
-                            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium capitalize ${
-                              STATUS_STYLE[app.status]
-                            }`}
-                          >
-                            {app.status === "approved" ? (
-                              <CheckCircle size={12} weight="duotone" />
-                            ) : app.status === "rejected" ? (
-                              <XCircle size={12} weight="duotone" />
-                            ) : (
-                              <Clock size={12} weight="duotone" />
-                            )}
-                            {app.status.replace("_", " ")}
-                          </span>
-                        </div>
-
-                        <div className="mt-4 space-y-2.5 text-xs text-ink-muted">
-                          {Object.entries(app.payload ?? {})
-                            .slice(0, 3)
-                            .map(([k, v]) => (
-                              <div
-                                key={k}
-                                className="rounded-xl bg-canvas px-3 py-2"
-                              >
-                                <span className="meta-label block text-[10px] text-ink-subtle">
-                                  {k.replace(/_/g, " ")}
+                              {app.track && (
+                                <span className="meta-label rounded-full border border-border-hairline bg-canvas px-2 py-0.5 text-[10px] text-ink-muted">
+                                  {app.track}
                                 </span>
-                                <p className="mt-0.5 line-clamp-2 text-ink">
-                                  {v}
-                                </p>
-                              </div>
-                            ))}
-                        </div>
-                      </div>
+                              )}
+                            </div>
 
-                      <div className="mt-4 border-t border-border-hairline pt-3">
-                        {app.reviewer_notes ? (
-                          <div className="text-xs">
-                            <span className="meta-label text-[10px] text-cobalt">
-                              Reviewer Note:
+                            <span
+                              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${st.badgeClass}`}
+                            >
+                              <span
+                                className={`h-1.5 w-1.5 rounded-full ${st.dotClass}`}
+                              />
+                              {st.label}
                             </span>
-                            <p className="mt-0.5 text-ink">
-                              {app.reviewer_notes}
-                            </p>
                           </div>
-                        ) : (
+
+                          <div className="mt-4 space-y-2 text-xs text-ink-muted">
+                            {Object.entries(app.payload ?? {})
+                              .slice(0, 2)
+                              .map(([k, v]) => (
+                                <div
+                                  key={k}
+                                  className="rounded-xl bg-canvas px-3 py-2"
+                                >
+                                  <span className="meta-label block text-[10px] text-ink-subtle">
+                                    {k.replace(/_/g, " ")}
+                                  </span>
+                                  <p className="mt-0.5 line-clamp-2 text-ink">
+                                    {v}
+                                  </p>
+                                </div>
+                              ))}
+                          </div>
+
+                          <div className="mt-4 border-t border-border-hairline pt-4">
+                            <span className="meta-label mb-2.5 block text-[10px] text-ink-subtle">
+                              Review Timeline
+                            </span>
+                            <ApplicationTimeline
+                              timeline={app.timeline}
+                              fallbackStatus={app.status}
+                              createdAt={app.created_at}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="mt-4 flex items-center justify-between border-t border-border-hairline pt-3">
                           <span className="meta-label text-[10px] text-ink-subtle">
-                            Submitted{" "}
                             {new Date(app.created_at).toLocaleDateString(
                               "en-IN"
                             )}
                           </span>
-                        )}
-                      </div>
-                    </SpotlightCard>
-                  ))}
+                          <Link
+                            href={`/apply/${app.form_type}`}
+                            className="text-xs font-semibold text-cobalt hover:underline"
+                          >
+                            Full details →
+                          </Link>
+                        </div>
+                      </SpotlightCard>
+                    );
+                  })}
                 </div>
               )}
             </div>

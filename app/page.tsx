@@ -1,5 +1,13 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Hero from "@/components/landing/Hero";
+
+export const metadata: Metadata = {
+  title: "IBM User Group Jalandhar — AI, Hybrid Cloud & Open Source",
+  description:
+    "An open, practitioner-led developer community in Jalandhar, Punjab exploring watsonx, Applied AI, Hybrid Cloud, OpenShift, Qiskit, and Open Source systems.",
+  alternates: { canonical: "/" },
+};
 import TracksSection from "@/components/landing/TracksSection";
 import UpcomingEventsPreview from "@/components/landing/UpcomingEventsPreview";
 import TeamSection from "@/components/landing/TeamSection";

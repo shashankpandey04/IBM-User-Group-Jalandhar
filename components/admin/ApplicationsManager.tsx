@@ -1,17 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle, Clock, XCircle } from "@phosphor-icons/react";
+import {
+  CaretDown,
+  CaretUp,
+  CheckCircle,
+  MagnifyingGlass,
+} from "@phosphor-icons/react";
 import { reviewApplicationAction } from "@/app/admin/actions";
+import { APPLICATION_STAGES, STAGE_MAP } from "@/lib/application-stages";
 import type { ApplicationRecord, ApplicationStatus } from "@/lib/types";
-
-const STATUS_BADGE: Record<ApplicationStatus, string> = {
-  submitted: "bg-cobalt-soft text-cobalt",
-  under_review: "bg-track-quantum-soft text-track-quantum",
-  approved: "bg-track-oss-soft text-track-oss",
-  rejected: "bg-track-cloud-soft text-track-cloud",
-};
 
 export default function ApplicationsManager({
   applications,
@@ -19,135 +18,272 @@ export default function ApplicationsManager({
   applications: ApplicationRecord[];
 }) {
   const router = useRouter();
+  const [query, setQuery] = useState("");
+  const [expandedId, setExpandedId] = useState<string | null>(
+    applications[0]?.id ?? null
+  );
+  const [stageMap, setStageMap] = useState<Record<string, ApplicationStatus>>(
+    {}
+  );
   const [notesMap, setNotesMap] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [savedId, setSavedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const handleReview = async (id: string, status: ApplicationStatus) => {
-    setBusyId(id);
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return applications;
+    return applications.filter((app) => {
+      const name = app.profiles?.full_name?.toLowerCase() ?? "";
+      const email = app.profiles?.email?.toLowerCase() ?? "";
+      const form = app.form_type.toLowerCase();
+      const payloadStr = Object.values(app.payload ?? {})
+        .join(" ")
+        .toLowerCase();
+      return (
+        name.includes(q) ||
+        email.includes(q) ||
+        form.includes(q) ||
+        payloadStr.includes(q)
+      );
+    });
+  }, [applications, query]);
+
+  const handleUpdateStage = async (app: ApplicationRecord) => {
+    const nextStage = stageMap[app.id] ?? app.status;
+    setBusyId(app.id);
+    setSavedId(null);
     setError(null);
     const res = await reviewApplicationAction({
-      id,
-      status,
-      reviewer_notes: notesMap[id] ?? "",
+      id: app.id,
+      status: nextStage,
+      reviewer_notes: notesMap[app.id] ?? app.reviewer_notes ?? "",
     });
     setBusyId(null);
     if (!res.ok) {
       setError(res.error || "Update failed");
       return;
     }
+    setSavedId(app.id);
     router.refresh();
   };
 
-  if (applications.length === 0) {
-    return (
-      <div className="rounded-2xl border border-border-hairline bg-surface p-10 text-center text-sm text-ink-muted">
-        No applications match the current filter.
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-4">
+      {/* Search Bar */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-border-hairline bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative flex-1">
+          <MagnifyingGlass
+            size={15}
+            weight="bold"
+            className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-subtle"
+          />
+          <input
+            type="search"
+            placeholder="Search by applicant name, email, form, or response..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            className="w-full rounded-xl border border-border-hairline bg-canvas py-2 pr-4 pl-9 text-xs text-ink placeholder:text-ink-subtle focus:border-cobalt focus:outline-none"
+          />
+        </div>
+        <span className="meta-label text-[10px] text-ink-subtle">
+          Showing {filtered.length} of {applications.length}
+        </span>
+      </div>
+
       {error && (
         <div className="rounded-xl border border-track-cloud/30 bg-track-cloud-soft px-4 py-3 text-xs font-medium text-track-cloud">
           {error}
         </div>
       )}
 
-      {applications.map((app) => (
-        <div
-          key={app.id}
-          className="rounded-2xl border border-border-hairline bg-surface p-6"
-        >
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="meta-label rounded-full border border-border-hairline bg-canvas px-2.5 py-0.5 text-[10px] text-ink">
-                  {app.form_type.replace("_", " ")}
-                </span>
-                {app.track && (
-                  <span className="meta-label rounded-full border border-border-hairline bg-canvas px-2.5 py-0.5 text-[10px] text-ink-muted">
-                    {app.track}
-                  </span>
-                )}
-                <span
-                  className={`meta-label rounded-full px-2.5 py-0.5 text-[10px] ${
-                    STATUS_BADGE[app.status]
-                  }`}
-                >
-                  {app.status.replace("_", " ")}
-                </span>
-              </div>
-
-              <p className="mt-2 font-display text-lg font-bold text-ink">
-                {app.profiles?.full_name || "Applicant"}
-              </p>
-              <p className="text-xs text-ink-muted">
-                {app.profiles?.email}
-                {app.profiles?.github_url ? ` • ${app.profiles.github_url}` : ""}
-              </p>
-            </div>
-
-            <span className="meta-label text-[10px] text-ink-subtle">
-              {new Date(app.created_at).toLocaleDateString("en-IN")}
-            </span>
-          </div>
-
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {Object.entries(app.payload ?? {}).map(([k, v]) => (
-              <div key={k} className="rounded-xl bg-canvas p-3 text-xs">
-                <span className="meta-label block text-[10px] text-ink-subtle">
-                  {k.replace(/_/g, " ")}
-                </span>
-                <p className="mt-1 whitespace-pre-line text-ink">{v}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-5 flex flex-col gap-3 border-t border-border-hairline pt-4 sm:flex-row sm:items-center">
-            <input
-              type="text"
-              placeholder="Reviewer notes (visible to applicant)..."
-              value={notesMap[app.id] ?? app.reviewer_notes ?? ""}
-              onChange={(e) =>
-                setNotesMap((prev) => ({ ...prev, [app.id]: e.target.value }))
-              }
-              className="flex-1 rounded-xl border border-border-hairline bg-canvas px-3.5 py-2 text-xs text-ink placeholder:text-ink-subtle focus:border-cobalt focus:outline-none"
-            />
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                disabled={busyId === app.id}
-                onClick={() => handleReview(app.id, "under_review")}
-                className="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink hover:border-cobalt"
-              >
-                <Clock size={13} weight="duotone" />
-                Review
-              </button>
-              <button
-                type="button"
-                disabled={busyId === app.id}
-                onClick={() => handleReview(app.id, "approved")}
-                className="inline-flex items-center gap-1 rounded-full bg-track-oss px-3.5 py-1.5 text-xs font-medium text-white hover:opacity-90"
-              >
-                <CheckCircle size={13} weight="bold" />
-                Approve
-              </button>
-              <button
-                type="button"
-                disabled={busyId === app.id}
-                onClick={() => handleReview(app.id, "rejected")}
-                className="inline-flex items-center gap-1 rounded-full bg-track-cloud px-3.5 py-1.5 text-xs font-medium text-white hover:opacity-90"
-              >
-                <XCircle size={13} weight="bold" />
-                Reject
-              </button>
-            </div>
-          </div>
+      {filtered.length === 0 ? (
+        <div className="rounded-2xl border border-border-hairline bg-surface p-10 text-center text-sm text-ink-muted">
+          No applications match the current filter.
         </div>
-      ))}
+      ) : (
+        <div className="divide-y divide-border-hairline overflow-hidden rounded-2xl border border-border-hairline bg-surface">
+          {filtered.map((app) => {
+            const meta = STAGE_MAP[app.status] ?? STAGE_MAP.submitted;
+            const selectedStage = stageMap[app.id] ?? app.status;
+            const timeline = Array.isArray(app.timeline) ? app.timeline : [];
+            const isExpanded = expandedId === app.id;
+
+            return (
+              <div key={app.id} className="transition-colors">
+                {/* Summary Row */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedId(isExpanded ? null : app.id)
+                  }
+                  className="flex w-full flex-col justify-between gap-3 p-5 text-left transition-colors hover:bg-canvas/70 sm:flex-row sm:items-center"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-display text-sm font-bold text-ink">
+                        {app.profiles?.full_name || "Applicant"}
+                      </span>
+                      <span className="text-xs text-ink-muted">
+                        {app.profiles?.email}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                      <span className="meta-label rounded-full border border-border-hairline bg-canvas px-2 py-0.5 text-[10px] text-ink">
+                        {app.form_type.replace(/_/g, " ")}
+                      </span>
+                      {app.track && (
+                        <span className="meta-label rounded-full border border-border-hairline bg-canvas px-2 py-0.5 text-[10px] text-ink-muted">
+                          {app.track}
+                        </span>
+                      )}
+                      <span className="font-mono text-[10px] text-ink-subtle">
+                        {new Date(app.created_at).toLocaleDateString("en-IN")}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-3">
+                    <span
+                      className={`meta-label inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] ${meta.badgeClass}`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`}
+                      />
+                      {meta.label}
+                    </span>
+                    {isExpanded ? (
+                      <CaretUp size={15} className="text-ink-muted" />
+                    ) : (
+                      <CaretDown size={15} className="text-ink-muted" />
+                    )}
+                  </div>
+                </button>
+
+                {/* Expanded Review Workspace */}
+                {isExpanded && (
+                  <div className="border-t border-border-hairline bg-canvas/50 p-5 sm:p-6">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {Object.entries(app.payload ?? {}).map(([k, v]) => (
+                        <div
+                          key={k}
+                          className="rounded-xl border border-border-hairline bg-surface p-3.5 text-xs"
+                        >
+                          <span className="meta-label block text-[10px] text-ink-subtle">
+                            {k.replace(/_/g, " ")}
+                          </span>
+                          <p className="mt-1 whitespace-pre-line text-ink">
+                            {v}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Stage Timeline */}
+                    {timeline.length > 0 && (
+                      <div className="mt-4 rounded-xl border border-border-hairline bg-surface p-4">
+                        <span className="meta-label text-[10px] text-ink-subtle">
+                          Stage Timeline ({timeline.length})
+                        </span>
+                        <div className="mt-2.5 space-y-2">
+                          {timeline.map((entry, idx) => {
+                            const entryMeta =
+                              STAGE_MAP[entry.status] ?? STAGE_MAP.submitted;
+                            return (
+                              <div
+                                key={idx}
+                                className="flex flex-wrap items-baseline justify-between gap-2 text-xs"
+                              >
+                                <div className="flex items-center gap-2">
+                                  <span
+                                    className={`h-1.5 w-1.5 rounded-full ${entryMeta.dotClass}`}
+                                  />
+                                  <span className="font-semibold text-ink">
+                                    {entryMeta.label}
+                                  </span>
+                                  {entry.note && (
+                                    <span className="text-ink-muted">
+                                      — {entry.note}
+                                    </span>
+                                  )}
+                                </div>
+                                <span className="font-mono text-[10px] text-ink-subtle">
+                                  {entry.actor_name
+                                    ? `${entry.actor_name} • `
+                                    : ""}
+                                  {new Date(entry.created_at).toLocaleString(
+                                    "en-IN",
+                                    {
+                                      day: "numeric",
+                                      month: "short",
+                                      hour: "2-digit",
+                                      minute: "2-digit",
+                                    }
+                                  )}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Multi-Stage Controls */}
+                    <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+                      <select
+                        value={selectedStage}
+                        onChange={(e) =>
+                          setStageMap((prev) => ({
+                            ...prev,
+                            [app.id]: e.target.value as ApplicationStatus,
+                          }))
+                        }
+                        className="rounded-xl border border-border-hairline bg-surface px-3 py-2 text-xs font-medium text-ink focus:border-cobalt focus:outline-none"
+                      >
+                        {APPLICATION_STAGES.map((st) => (
+                          <option key={st.id} value={st.id}>
+                            Stage: {st.label}
+                          </option>
+                        ))}
+                      </select>
+
+                      <input
+                        type="text"
+                        placeholder="Reviewer note for this stage..."
+                        value={notesMap[app.id] ?? app.reviewer_notes ?? ""}
+                        onChange={(e) =>
+                          setNotesMap((prev) => ({
+                            ...prev,
+                            [app.id]: e.target.value,
+                          }))
+                        }
+                        className="flex-1 rounded-xl border border-border-hairline bg-surface px-3.5 py-2 text-xs text-ink placeholder:text-ink-subtle focus:border-cobalt focus:outline-none"
+                      />
+
+                      <div className="flex items-center gap-2">
+                        {savedId === app.id && (
+                          <span className="inline-flex items-center gap-1 text-xs font-medium text-track-oss">
+                            <CheckCircle size={14} weight="duotone" />
+                            Updated
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          disabled={busyId === app.id}
+                          onClick={() => handleUpdateStage(app)}
+                          className="rounded-full bg-cobalt px-5 py-2 text-xs font-medium text-white hover:bg-cobalt-hover disabled:opacity-60"
+                        >
+                          {busyId === app.id ? "Updating..." : "Update Stage"}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

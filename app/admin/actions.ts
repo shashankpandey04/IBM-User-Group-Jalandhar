@@ -302,19 +302,40 @@ export async function reviewApplicationAction(input: {
       "track_lead",
     ]);
 
-    if (role === "track_lead") {
-      const { data: app } = await supabase
+    const [{ data: app }, { data: reviewerProfile }] = await Promise.all([
+      supabase
         .from("applications")
-        .select("track")
+        .select("form_type, track, status, timeline")
         .eq("id", input.id)
-        .maybeSingle();
-      if (!app || app.track !== assignedTrack) {
-        return {
-          ok: false,
-          error: "Track leads can only review applications in their track.",
-        };
-      }
+        .maybeSingle(),
+      supabase
+        .from("profiles")
+        .select("full_name")
+        .eq("id", userId)
+        .maybeSingle(),
+    ]);
+
+    if (!app) {
+      return { ok: false, error: "Application not found." };
     }
+
+    if (role === "track_lead" && app.track !== assignedTrack) {
+      return {
+        ok: false,
+        error: "Track leads can only review applications in their track.",
+      };
+    }
+
+    const existingTimeline = Array.isArray(app.timeline) ? app.timeline : [];
+    const nextTimeline = [
+      ...existingTimeline,
+      {
+        status: input.status,
+        note: input.reviewer_notes.trim() || null,
+        actor_name: reviewerProfile?.full_name || "Reviewer",
+        created_at: new Date().toISOString(),
+      },
+    ];
 
     const { error } = await supabase
       .from("applications")
@@ -323,17 +344,29 @@ export async function reviewApplicationAction(input: {
         reviewer_notes: input.reviewer_notes.trim() || null,
         reviewed_by: userId,
         reviewed_at: new Date().toISOString(),
+        timeline: nextTimeline,
       })
       .eq("id", input.id);
 
     if (error) return { ok: false, error: error.message };
 
-    await logAudit(supabase, userId, "review_application", "applications", input.id, {
-      status: input.status,
-    });
+    await logAudit(
+      supabase,
+      userId,
+      "review_application",
+      "applications",
+      input.id,
+      {
+        from_status: app.status,
+        to_status: input.status,
+        note: input.reviewer_notes.trim() || null,
+      }
+    );
 
     revalidatePath("/admin/applications");
     revalidatePath("/dashboard");
+    revalidatePath("/apply");
+    revalidatePath(`/apply/${app.form_type}`);
     return { ok: true };
   } catch (err) {
     return {

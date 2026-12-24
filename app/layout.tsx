@@ -71,12 +71,21 @@ export const metadata: Metadata = {
     title: "IBM User Group Jalandhar — AI, Hybrid Cloud & Open Source",
     description:
       "Where Jalandhar's curious builders explore AI & cloud. Practitioner-led workshops, labs, and open engineering conversations in Punjab.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "IBM User Group Jalandhar",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "IBM User Group Jalandhar",
     description:
       "An open, practitioner-led developer community in Jalandhar, Punjab exploring AI, Hybrid Cloud, Qiskit, and Open Source.",
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,

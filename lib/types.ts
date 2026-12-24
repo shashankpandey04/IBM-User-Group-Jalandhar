@@ -20,8 +20,18 @@ export interface FormFieldSpec {
 export type ApplicationStatus =
   | "submitted"
   | "under_review"
+  | "technical"
+  | "interview"
+  | "shortlisted"
   | "approved"
   | "rejected";
+
+export interface ApplicationTimelineEntry {
+  status: ApplicationStatus;
+  note: string | null;
+  actor_name: string | null;
+  created_at: string;
+}
 
 export type VendorCategory =
   | "Food"
@@ -121,6 +131,7 @@ export interface ApplicationRecord {
   reviewer_notes: string | null;
   reviewed_by: string | null;
   reviewed_at: string | null;
+  timeline?: ApplicationTimelineEntry[];
   created_at: string;
   profiles?: {
     full_name: string;

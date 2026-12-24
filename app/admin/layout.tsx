@@ -1,17 +1,28 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth";
 import AdminNav from "@/components/admin/AdminNav";
+
+export const metadata: Metadata = {
+  title: "Admin Console",
+  robots: { index: false, follow: false },
+};
 
 async function AdminShell({ children }: { children: React.ReactNode }) {
   const session = await requireRole(
     ["admin", "track_lead"],
-    "/admin/applications"
+    "/admin"
   );
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-10 md:px-10 lg:flex-row">
-      <AdminNav role={session.profile.role} />
-      <div className="min-w-0 flex-1">{children}</div>
+    <div className="flex min-h-[calc(100dvh-4rem)] flex-col bg-mist/60 lg:flex-row">
+      <AdminNav
+        role={session.profile.role}
+        fullName={session.profile.full_name}
+      />
+      <div className="min-w-0 flex-1 p-5 sm:p-8 lg:p-10">
+        <div className="mx-auto max-w-6xl">{children}</div>
+      </div>
     </div>
   );
 }

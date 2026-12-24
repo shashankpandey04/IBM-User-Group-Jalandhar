@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  ShieldCheck,
   SignIn,
   SignOut,
   SquaresFour,
-  ShieldCheck,
 } from "@phosphor-icons/react";
 import { createClient } from "@/lib/supabase/client";
 import type { UserRole } from "@/lib/types";
@@ -32,10 +32,10 @@ export default function UserNavClient({ user }: UserNavClientProps) {
     return (
       <Link
         href="/login"
-        className="inline-flex items-center gap-1.5 rounded-full bg-cobalt px-4 py-2 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-cobalt-hover"
+        className="inline-flex items-center gap-1.5 rounded-full bg-cobalt px-3.5 py-2 text-xs font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-cobalt-hover sm:px-4 sm:text-sm"
       >
         <SignIn size={15} weight="bold" />
-        Sign in
+        <span>Sign in</span>
       </Link>
     );
   }
@@ -43,22 +43,22 @@ export default function UserNavClient({ user }: UserNavClientProps) {
   const isStaff = user.role === "admin" || user.role === "track_lead";
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1.5 sm:gap-2">
       <Link
         href="/dashboard"
-        className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-cobalt/40 hover:text-cobalt"
+        className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-cobalt/40 hover:text-cobalt"
       >
         <SquaresFour size={14} weight="duotone" className="text-cobalt" />
-        Portal
+        <span className="hidden sm:inline">Portal</span>
       </Link>
 
       {isStaff && (
         <Link
-          href="/admin/applications"
-          className="inline-flex items-center gap-1.5 rounded-full border border-cobalt/30 bg-cobalt-soft px-3.5 py-1.5 text-xs font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
+          href="/admin"
+          className="inline-flex items-center gap-1.5 rounded-full border border-cobalt/30 bg-cobalt-soft px-3 py-1.5 text-xs font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
         >
           <ShieldCheck size={14} weight="duotone" />
-          Console
+          <span className="hidden sm:inline">Console</span>
         </Link>
       )}
 
