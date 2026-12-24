@@ -40,9 +40,7 @@ async function DashboardContent({
   const [{ data: apps }, allForms] = await Promise.all([
     supabase
       .from("applications")
-      .select(
-        "id, form_type, track, status, payload, reviewer_notes, timeline, reviewed_at, created_at"
-      )
+      .select("*")
       .eq("user_id", profile.id)
       .order("created_at", { ascending: false }),
     getApplicationForms(),

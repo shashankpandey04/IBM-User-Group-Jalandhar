@@ -163,6 +163,99 @@ export default function ApplicationsManager({
                 {/* Expanded Review Workspace */}
                 {isExpanded && (
                   <div className="border-t border-border-hairline bg-canvas/50 p-5 sm:p-6">
+                    {/* Whole Applicant Profile Details by User ID */}
+                    <div className="mb-4 rounded-xl border border-border-hairline bg-surface p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline pb-3">
+                        <span className="meta-label text-[10px] text-cobalt">
+                          Applicant Profile
+                        </span>
+                        <span className="font-mono text-[10px] text-ink-subtle">
+                          User ID: {app.user_id}
+                        </span>
+                      </div>
+
+                      {app.profiles ? (
+                        <div className="mt-3 grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
+                          <div>
+                            <span className="meta-label block text-[10px] text-ink-subtle">
+                              Name &amp; Role
+                            </span>
+                            <p className="mt-0.5 font-semibold text-ink">
+                              {app.profiles.full_name} ({app.profiles.role})
+                            </p>
+                          </div>
+                          <div>
+                            <span className="meta-label block text-[10px] text-ink-subtle">
+                              Email
+                            </span>
+                            <p className="mt-0.5 text-ink">
+                              {app.profiles.email || "—"}
+                            </p>
+                          </div>
+                          <div>
+                            <span className="meta-label block text-[10px] text-ink-subtle">
+                              College / Organization
+                            </span>
+                            <p className="mt-0.5 text-ink">
+                              {app.profiles.institution || "—"}
+                            </p>
+                          </div>
+                          {(app.profiles.linkedin_url ||
+                            app.profiles.github_url) && (
+                            <div className="sm:col-span-3 flex flex-wrap gap-3">
+                              {app.profiles.linkedin_url && (
+                                <a
+                                  href={app.profiles.linkedin_url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-xs font-medium text-cobalt hover:underline"
+                                >
+                                  LinkedIn Profile →
+                                </a>
+                              )}
+                              {app.profiles.github_url && (
+                                <a
+                                  href={app.profiles.github_url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-xs font-medium text-cobalt hover:underline"
+                                >
+                                  GitHub Profile →
+                                </a>
+                              )}
+                            </div>
+                          )}
+                          {app.profiles.bio && (
+                            <div className="sm:col-span-3">
+                              <span className="meta-label block text-[10px] text-ink-subtle">
+                                Bio
+                              </span>
+                              <p className="mt-0.5 text-ink-muted">
+                                {app.profiles.bio}
+                              </p>
+                            </div>
+                          )}
+                          {app.profiles.skills &&
+                            app.profiles.skills.length > 0 && (
+                              <div className="sm:col-span-3 flex flex-wrap gap-1.5">
+                                {app.profiles.skills.map((sk) => (
+                                  <span
+                                    key={sk}
+                                    className="rounded-full border border-border-hairline bg-canvas px-2 py-0.5 text-[10px] text-ink-muted"
+                                  >
+                                    {sk}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                        </div>
+                      ) : (
+                        <p className="mt-3 text-xs text-ink-muted">
+                          Profile not found for user ID {app.user_id}.
+                        </p>
+                      )}
+                    </div>
+
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {Object.entries(app.payload ?? {}).map(([k, v]) => (
                         <div

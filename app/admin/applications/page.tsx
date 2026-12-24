@@ -4,7 +4,7 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import ApplicationsManager from "@/components/admin/ApplicationsManager";
 import { APPLICATION_STAGES } from "@/lib/application-stages";
-import type { ApplicationRecord } from "@/lib/types";
+import type { ApplicationRecord, Profile } from "@/lib/types";
 
 const PAGE_SIZE = 25;
 
@@ -25,10 +25,7 @@ async function ApplicationsContent({
   const supabase = await createClient();
   let query = supabase
     .from("applications")
-    .select(
-      "id, form_type, user_id, track, status, payload, reviewer_notes, reviewed_by, reviewed_at, timeline, created_at, profiles!applications_user_id_fkey(full_name, email, avatar_url, github_url)",
-      { count: "exact" }
-    )
+    .select("*", { count: "exact" })
     .order("created_at", { ascending: false })
     .range(from, to);
 
@@ -38,15 +35,45 @@ async function ApplicationsContent({
   if (sp.type) query = query.eq("form_type", sp.type);
   if (sp.status) query = query.eq("status", sp.status);
 
-  const [{ data, count }, { data: formsData }] = await Promise.all([
-    query,
-    supabase
-      .from("application_forms")
-      .select("type, title")
-      .order("type", { ascending: true }),
-  ]);
+  const [{ data, count, error: appsError }, { data: formsData }] =
+    await Promise.all([
+      query,
+      supabase
+        .from("application_forms")
+        .select("type, title")
+        .order("type", { ascending: true }),
+    ]);
 
-  const applications = (data ?? []) as unknown as ApplicationRecord[];
+  if (appsError) {
+    return (
+      <div className="rounded-2xl border border-track-cloud/30 bg-track-cloud-soft p-6 text-xs font-medium text-track-cloud">
+        Failed to load applications: {appsError.message}
+      </div>
+    );
+  }
+
+  const rawApps = (data ?? []) as unknown as ApplicationRecord[];
+  const userIds = Array.from(
+    new Set(rawApps.map((a) => a.user_id).filter(Boolean))
+  );
+
+  const profileMap = new Map<string, Profile>();
+  if (userIds.length > 0) {
+    const { data: profilesData } = await supabase
+      .from("profiles")
+      .select("*")
+      .in("id", userIds);
+
+    for (const p of (profilesData ?? []) as Profile[]) {
+      profileMap.set(p.id, p);
+    }
+  }
+
+  const applications: ApplicationRecord[] = rawApps.map((app) => ({
+    ...app,
+    profiles: profileMap.get(app.user_id) ?? null,
+  }));
+
   const forms = (formsData ?? []) as { type: string; title: string }[];
   const totalPages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE));
 

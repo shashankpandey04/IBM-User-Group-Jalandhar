@@ -83,9 +83,7 @@ async function ApplyFormLoader({
     const supabase = await createClient();
     const { data } = await supabase
       .from("applications")
-      .select(
-        "id, form_type, track, status, payload, reviewer_notes, timeline, created_at"
-      )
+      .select("*")
       .eq("form_type", form.type)
       .eq("user_id", session.userId)
       .maybeSingle();

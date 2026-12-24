@@ -134,10 +134,18 @@ export interface ApplicationRecord {
   timeline?: ApplicationTimelineEntry[];
   created_at: string;
   profiles?: {
+    id: string;
     full_name: string;
     email: string | null;
     avatar_url: string | null;
     github_url: string | null;
+    linkedin_url: string | null;
+    role: UserRole;
+    assigned_track: TrackId | null;
+    institution?: string | null;
+    bio?: string | null;
+    skills?: string[];
+    created_at?: string;
   } | null;
 }
 
