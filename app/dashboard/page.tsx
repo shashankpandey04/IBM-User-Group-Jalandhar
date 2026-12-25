@@ -14,10 +14,11 @@ import { requireUser } from "@/lib/auth";
 import { getApplicationForms } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import PasskeyManager from "@/components/PasskeyManager";
+import OfferLetterCard from "@/components/offers/OfferLetterCard";
 import SpotlightCard from "@/components/SpotlightCard";
 import ApplicationTimeline from "@/components/ApplicationTimeline";
 import { STAGE_MAP } from "@/lib/application-stages";
-import type { ApplicationRecord } from "@/lib/types";
+import type { ApplicationRecord, OfferLetter } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Member Portal",
@@ -37,13 +38,22 @@ async function DashboardContent({
   const { profile } = session;
 
   const supabase = await createClient();
-  const [{ data: apps }, allForms] = await Promise.all([
+  const [{ data: apps }, allForms, { data: offerRows }] = await Promise.all([
     supabase
       .from("applications")
       .select("*")
       .eq("user_id", profile.id)
       .order("created_at", { ascending: false }),
     getApplicationForms(),
+    supabase
+      .from("offer_letters")
+      .select("*, leader_groups(id, name, slug)")
+      .or(
+        profile.email
+          ? `recipient_profile_id.eq.${profile.id},recipient_email.ilike.${profile.email}`
+          : `recipient_profile_id.eq.${profile.id}`
+      )
+      .order("created_at", { ascending: false }),
   ]);
 
   const dashboardForms = allForms.filter(
@@ -54,6 +64,8 @@ async function DashboardContent({
   );
 
   const applications = (apps ?? []) as unknown as ApplicationRecord[];
+  const offers = (offerRows ?? []) as unknown as OfferLetter[];
+  const pendingOffersCount = offers.filter((o) => o.status === "pending").length;
   const approvedCount = applications.filter(
     (a) => a.status === "approved"
   ).length;
@@ -189,9 +201,34 @@ async function DashboardContent({
       <section className="bg-[#FAF8F5] py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            {/* Applications Grid (8 cols) */}
-            <div className="lg:col-span-8">
-              <div className="flex items-end justify-between gap-4 pb-5">
+            {/* Left Workspace (8 cols): Offer Letters + Applications */}
+            <div className="space-y-10 lg:col-span-8">
+              {offers.length > 0 && (
+                <div>
+                  <div className="flex flex-wrap items-end justify-between gap-4 pb-4">
+                    <div>
+                      <span className="inline-flex rounded-full border border-[#1A1918] bg-[#FFD866] px-3 py-0.5 text-[11px] font-bold text-[#2B2308]">
+                        Official Appointments
+                        {pendingOffersCount > 0
+                          ? ` · ${pendingOffersCount} Pending Signature`
+                          : ""}
+                      </span>
+                      <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#1A1918]">
+                        Your Offer Letters
+                      </h2>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {offers.map((offer) => (
+                      <OfferLetterCard key={offer.id} offer={offer} />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <div className="flex items-end justify-between gap-4 pb-5">
                 <div>
                   <span className="inline-flex rounded-full bg-[#DCEEFF] px-3 py-0.5 text-[11px] font-bold text-[#143B66]">
                     Submissions
@@ -314,6 +351,7 @@ async function DashboardContent({
                   })}
                 </div>
               )}
+              </div>
             </div>
 
             {/* Right Sidebar: Passkeys + Quick Links (4 cols) */}

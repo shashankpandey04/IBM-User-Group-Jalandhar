@@ -58,3 +58,41 @@ export async function uploadVendorBill(file: File): Promise<string> {
 
   return filePath;
 }
+
+export async function uploadApplicationFile(file: File): Promise<string> {
+  if (file.size > 10 * 1024 * 1024) {
+    throw new Error("File size must be 10 MB or less.");
+  }
+  const ext = file.name.split(".").pop()?.toLowerCase() || "pdf";
+  const safeExt = [
+    "pdf",
+    "png",
+    "jpg",
+    "jpeg",
+    "webp",
+    "doc",
+    "docx",
+  ].includes(ext)
+    ? ext
+    : "pdf";
+  const filePath = `applications/${crypto.randomUUID()}.${safeExt}`;
+
+  const supabase = createClient();
+  const { error } = await supabase.storage
+    .from("public-assets")
+    .upload(filePath, file, {
+      contentType: file.type || "application/octet-stream",
+      cacheControl: "31536000",
+      upsert: false,
+    });
+
+  if (error) {
+    throw new Error(`File upload failed: ${error.message}`);
+  }
+
+  const { data } = supabase.storage
+    .from("public-assets")
+    .getPublicUrl(filePath);
+
+  return data.publicUrl;
+}

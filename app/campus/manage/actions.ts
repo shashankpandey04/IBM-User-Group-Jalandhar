@@ -2,6 +2,7 @@
 
 import { revalidatePath, updateTag } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { maybeAutoIssueOfferLetter } from "@/lib/auto-offer";
 import type {
   ApplicationStatus,
   FormFieldSpec,
@@ -284,7 +285,7 @@ export async function reviewGroupApplicationAction(input: {
 
     const { data: app } = await supabase
       .from("applications")
-      .select("form_type, status, timeline")
+      .select("user_id, form_type, status, timeline")
       .eq("id", input.id)
       .maybeSingle();
 
@@ -328,6 +329,18 @@ export async function reviewGroupApplicationAction(input: {
       .eq("id", input.id);
 
     if (error) return { ok: false, error: error.message };
+
+    if (input.status === "approved") {
+      await maybeAutoIssueOfferLetter({
+        supabase,
+        formType: app.form_type,
+        applicantUserId: app.user_id,
+        issuerId: userId,
+        issuerName: fullName,
+        issuerTitle: "Campus Lead",
+        groupId: input.groupId,
+      });
+    }
 
     revalidatePath("/campus/manage");
     revalidatePath("/dashboard");

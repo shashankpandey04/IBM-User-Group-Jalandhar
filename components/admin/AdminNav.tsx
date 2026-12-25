@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   CalendarBlank,
   ClipboardText,
+  FileText,
   Gauge,
   Gear,
   List,
@@ -80,6 +81,12 @@ const SECTIONS: NavSection[] = [
         href: "/admin/leadership",
         label: "Leadership & Groups",
         icon: UsersThree,
+        adminOnly: true,
+      },
+      {
+        href: "/admin/offers",
+        label: "Offer Letters",
+        icon: FileText,
         adminOnly: true,
       },
       {

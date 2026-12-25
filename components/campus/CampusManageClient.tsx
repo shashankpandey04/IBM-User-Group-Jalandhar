@@ -21,6 +21,7 @@ import {
 } from "@/app/campus/manage/actions";
 import { uploadPublicImage } from "@/lib/storage";
 import { APPLICATION_STAGES, STAGE_MAP } from "@/lib/application-stages";
+import OfferIssuerManager from "@/components/offers/OfferIssuerManager";
 import type {
   ApplicationFormConfig,
   ApplicationRecord,
@@ -29,10 +30,11 @@ import type {
   FormFieldType,
   LeaderGroup,
   LeadershipMember,
+  OfferLetter,
   UserRole,
 } from "@/lib/types";
 
-type Tab = "info" | "team" | "forms" | "applications";
+type Tab = "info" | "team" | "forms" | "applications" | "offers";
 const ALL_ROLES: UserRole[] = ["member", "campus_lead", "track_lead", "admin"];
 
 export default function CampusManageClient({
@@ -40,11 +42,13 @@ export default function CampusManageClient({
   team,
   forms,
   applications,
+  offers = [],
 }: {
   group: LeaderGroup;
   team: LeadershipMember[];
   forms: ApplicationFormConfig[];
   applications: ApplicationRecord[];
+  offers?: OfferLetter[];
 }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("info");
@@ -273,6 +277,10 @@ export default function CampusManageClient({
             {
               id: "applications",
               label: `Applications (${applications.length})`,
+            },
+            {
+              id: "offers",
+              label: `Offer Letters (${offers.length})`,
             },
           ] as const
         ).map((t) => (
@@ -909,6 +917,16 @@ export default function CampusManageClient({
             })
           )}
         </div>
+      )}
+
+      {tab === "offers" && (
+        <OfferIssuerManager
+          mode="campus"
+          offers={offers}
+          allowedCategories={["core_team", "volunteer"]}
+          fixedGroupId={group.id}
+          groups={[group]}
+        />
       )}
     </div>
   );

@@ -10,6 +10,7 @@ import type {
   ApplicationRecord,
   LeaderGroup,
   LeadershipMember,
+  OfferLetter,
   Profile,
 } from "@/lib/types";
 
@@ -75,25 +76,35 @@ async function ManageContent({
     );
   }
 
-  const [{ data: groupData }, { data: teamData }, { data: formsData }] =
-    await Promise.all([
-      supabase
-        .from("leader_groups")
-        .select("id, name, slug, description, thumbnail_url, maps_url, sort_order")
-        .eq("id", groupId)
-        .maybeSingle(),
-      supabase
-        .from("leadership_members")
-        .select("*")
-        .eq("group_id", groupId)
-        .in("role_category", ["core_team", "volunteer"])
-        .order("sort_order", { ascending: true }),
-      supabase
-        .from("application_forms")
-        .select("*")
-        .eq("group_id", groupId)
-        .order("type", { ascending: true }),
-    ]);
+  const [
+    { data: groupData },
+    { data: teamData },
+    { data: formsData },
+    { data: offersData },
+  ] = await Promise.all([
+    supabase
+      .from("leader_groups")
+      .select("id, name, slug, description, thumbnail_url, maps_url, sort_order")
+      .eq("id", groupId)
+      .maybeSingle(),
+    supabase
+      .from("leadership_members")
+      .select("*")
+      .eq("group_id", groupId)
+      .in("role_category", ["core_team", "volunteer"])
+      .order("sort_order", { ascending: true }),
+    supabase
+      .from("application_forms")
+      .select("*")
+      .eq("group_id", groupId)
+      .order("type", { ascending: true }),
+    supabase
+      .from("offer_letters")
+      .select("*, leader_groups(id, name, slug)")
+      .eq("group_id", groupId)
+      .in("role_category", ["core_team", "volunteer"])
+      .order("created_at", { ascending: false }),
+  ]);
 
   if (!groupData) {
     return (
@@ -141,6 +152,7 @@ async function ManageContent({
       team={(teamData ?? []) as LeadershipMember[]}
       forms={(formsData ?? []) as ApplicationFormConfig[]}
       applications={applications}
+      offers={(offersData ?? []) as unknown as OfferLetter[]}
     />
   );
 }

@@ -194,7 +194,18 @@ async function ApplyFormLoader({
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-[#8B857C]">
                       {k.replace(/_/g, " ")}
                     </span>
-                    <p className="mt-1 whitespace-pre-line text-[#1A1918]">{v}</p>
+                    {typeof v === "string" && v.startsWith("https://") ? (
+                      <a
+                        href={v}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-flex items-center gap-1 font-bold text-[#F05A3E] hover:underline"
+                      >
+                        Open Attached File / Link ↗
+                      </a>
+                    ) : (
+                      <p className="mt-1 whitespace-pre-line text-[#1A1918]">{v}</p>
+                    )}
                   </div>
                 ))}
               </div>

@@ -2,6 +2,7 @@
 
 import { revalidatePath, updateTag } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { maybeAutoIssueOfferLetter } from "@/lib/auto-offer";
 import type {
   AnnouncementBannerSetting,
   ApplicationFormType,
@@ -305,7 +306,7 @@ export async function reviewApplicationAction(input: {
     const [{ data: app }, { data: reviewerProfile }] = await Promise.all([
       supabase
         .from("applications")
-        .select("form_type, track, status, timeline")
+        .select("user_id, form_type, track, status, timeline")
         .eq("id", input.id)
         .maybeSingle(),
       supabase
@@ -350,6 +351,17 @@ export async function reviewApplicationAction(input: {
 
     if (error) return { ok: false, error: error.message };
 
+    if (input.status === "approved") {
+      await maybeAutoIssueOfferLetter({
+        supabase,
+        formType: app.form_type,
+        applicantUserId: app.user_id,
+        issuerId: userId,
+        issuerName: reviewerProfile?.full_name || "Reviewer",
+        issuerTitle: role === "admin" ? "Regional Lead / Admin" : "Track Lead",
+      });
+    }
+
     await logAudit(
       supabase,
       userId,
@@ -364,6 +376,7 @@ export async function reviewApplicationAction(input: {
     );
 
     revalidatePath("/admin/applications");
+    revalidatePath("/admin/offers");
     revalidatePath("/dashboard");
     revalidatePath("/apply");
     revalidatePath(`/apply/${app.form_type}`);
@@ -904,5 +917,43 @@ export async function deleteLeadershipMemberAction(
       ok: false,
       error: err instanceof Error ? err.message : "Failed to delete leader",
     };
+  }
+}
+
+export interface ProfileSearchHit {
+  id: string;
+  full_name: string;
+  email: string | null;
+  institution: string | null;
+  avatar_url: string | null;
+  bio: string | null;
+  skills: string[];
+  linkedin_url: string | null;
+  github_url: string | null;
+}
+
+export async function searchProfilesAction(
+  query: string
+): Promise<ProfileSearchHit[]> {
+  try {
+    const { supabase } = await verifyStaff(["admin"]);
+    const q = query.trim();
+    let req = supabase
+      .from("profiles")
+      .select(
+        "id, full_name, email, institution, avatar_url, bio, skills, linkedin_url, github_url"
+      )
+      .order("full_name", { ascending: true })
+      .limit(12);
+
+    if (q) {
+      const safe = q.replace(/[%_,()]/g, "");
+      req = req.or(`full_name.ilike.%${safe}%,email.ilike.%${safe}%`);
+    }
+
+    const { data } = await req;
+    return (data ?? []) as ProfileSearchHit[];
+  } catch {
+    return [];
   }
 }

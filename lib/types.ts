@@ -6,7 +6,13 @@ export type EventStatus = "upcoming" | "past";
 
 export type ApplicationFormType = string;
 
-export type FormFieldType = "text" | "textarea" | "url" | "number" | "select";
+export type FormFieldType =
+  | "text"
+  | "textarea"
+  | "url"
+  | "number"
+  | "select"
+  | "file";
 
 export interface FormFieldSpec {
   name: string;
@@ -15,6 +21,7 @@ export interface FormFieldSpec {
   placeholder?: string;
   required?: boolean;
   options?: string[];
+  accept?: string;
 }
 
 export type ApplicationStatus =
@@ -222,5 +229,34 @@ export interface LeadershipMember {
     avatar_url: string | null;
     linkedin_url: string | null;
     github_url: string | null;
+  } | null;
+}
+
+export type OfferStatus = "pending" | "accepted" | "revoked";
+
+export interface OfferLetter {
+  id: string;
+  reference_code: string;
+  recipient_profile_id: string | null;
+  recipient_name: string;
+  recipient_email: string;
+  role_category: LeaderCategory;
+  role_title: string;
+  group_id: string | null;
+  institution: string | null;
+  tenure: string;
+  description: string | null;
+  issued_by: string;
+  issuer_name: string;
+  issuer_title: string;
+  status: OfferStatus;
+  signature_data_url: string | null;
+  signed_name: string | null;
+  signed_at: string | null;
+  created_at: string;
+  leader_groups?: {
+    id: string;
+    name: string;
+    slug: string;
   } | null;
 }
