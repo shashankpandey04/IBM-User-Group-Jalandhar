@@ -34,6 +34,8 @@ create index if not exists idx_offer_letters_group_id
 
 alter table public.offer_letters enable row level security;
 
+grant select, insert, update, delete on table public.offer_letters to authenticated;
+
 -- 1. Recipients can view their own offer letters (by profile_id or email)
 drop policy if exists "Recipients view own offer letters" on public.offer_letters;
 create policy "Recipients view own offer letters"
@@ -64,7 +66,20 @@ with check (
   and signed_at is not null
 );
 
--- 3. Admins & Track Leads can auto-issue/manage non-campus-team offers
+-- 3a. Admins can VIEW all offer letters (including campus core_team & volunteer offers)
+drop policy if exists "Admins view all offer letters" on public.offer_letters;
+create policy "Admins view all offer letters"
+on public.offer_letters for select
+to authenticated
+using (
+  exists (
+    select 1 from public.profiles p
+    where p.id = auth.uid() and p.role = 'admin'
+  )
+);
+
+-- 3b. Admins & Track Leads can auto-issue/manage regional & campus_lead offers
+--    (Campus group core_team & volunteer offers remain strictly managed by Campus Leads)
 drop policy if exists "Admins manage campus_lead and regional offers" on public.offer_letters;
 create policy "Admins manage campus_lead and regional offers"
 on public.offer_letters for all
@@ -74,14 +89,20 @@ using (
     select 1 from public.profiles p
     where p.id = auth.uid() and p.role in ('admin', 'track_lead')
   )
-  and group_id is null
+  and (
+    role_category in ('leadership', 'track_lead', 'campus_lead')
+    or group_id is null
+  )
 )
 with check (
   exists (
     select 1 from public.profiles p
     where p.id = auth.uid() and p.role in ('admin', 'track_lead')
   )
-  and group_id is null
+  and (
+    role_category in ('leadership', 'track_lead', 'campus_lead')
+    or group_id is null
+  )
 );
 
 -- 4. Campus Leads manage core_team & volunteer offers ONLY for their own assigned group

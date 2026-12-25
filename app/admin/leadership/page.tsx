@@ -17,7 +17,6 @@ async function LeadershipContent() {
     supabase
       .from("leadership_members")
       .select("*, leader_groups(id, name, slug)")
-      .in("role_category", ["leadership", "track_lead", "campus_lead"])
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: true }),
   ]);

@@ -77,6 +77,7 @@ export default function OfferIssuerManager({
   const [userSearch, setUserSearch] = useState("");
   const [userHits, setUserHits] = useState<ProfileSearchHit[]>([]);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [scopeFilter, setScopeFilter] = useState<"all" | "regional" | "campus">("all");
 
   useEffect(() => {
     if (mode !== "admin" || !userMenuOpen) return;
@@ -84,7 +85,14 @@ export default function OfferIssuerManager({
       const hits = await searchProfilesAction(userSearch);
       setUserHits(hits);
     }, 220);
-    return () => clearTimeout(t);
+    const visibleOffers = offers.filter((o) => {
+    if (mode !== "admin" || scopeFilter === "all") return true;
+    const isCampusTeam =
+      o.role_category === "core_team" || o.role_category === "volunteer";
+    return scopeFilter === "campus" ? isCampusTeam : !isCampusTeam;
+  });
+
+  return () => clearTimeout(t);
   }, [mode, userSearch, userMenuOpen]);
 
   const handleUserPick = (id: string) => {
@@ -146,6 +154,13 @@ export default function OfferIssuerManager({
     }
     router.refresh();
   };
+
+  const visibleOffers = offers.filter((o) => {
+    if (mode !== "admin" || scopeFilter === "all") return true;
+    const isCampusTeam =
+      o.role_category === "core_team" || o.role_category === "volunteer";
+    return scopeFilter === "campus" ? isCampusTeam : !isCampusTeam;
+  });
 
   return (
     <div className="space-y-8">
@@ -382,85 +397,120 @@ export default function OfferIssuerManager({
 
       {/* Issued Offer Letters Table */}
       <div className="overflow-hidden rounded-3xl border-[1.5px] border-[#E5DFD5] bg-white">
-        <div className="border-b border-[#E8E3D9] px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8E3D9] px-6 py-4">
           <h3 className="font-display text-base font-extrabold text-[#1A1918]">
-            Issued Offer Letters ({offers.length})
+            Issued Offer Letters ({visibleOffers.length})
           </h3>
+          {mode === "admin" && (
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: "all", label: "All Offers" },
+                  { id: "regional", label: "Campus & Regional Leads" },
+                  { id: "campus", label: "Campus Core Team & Volunteers" },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setScopeFilter(f.id)}
+                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
+                    scopeFilter === f.id
+                      ? "bg-[#1A1918] text-white"
+                      : "bg-[#FAF8F5] text-[#5E5A54] hover:text-[#1A1918]"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        {offers.length === 0 ? (
+        {visibleOffers.length === 0 ? (
           <p className="p-8 text-center text-xs text-[#5E5A54]">
-            No offer letters issued yet.
+            No offer letters match this filter.
           </p>
         ) : (
           <div className="divide-y divide-[#E8E3D9]">
-            {offers.map((offer) => (
-              <div
-                key={offer.id}
-                className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-6"
-              >
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[11px] font-bold text-[#8B857C]">
-                      {offer.reference_code}
-                    </span>
-                    {offer.status === "accepted" ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[10px] font-bold text-[#14532D]">
-                        <CheckCircle size={11} weight="duotone" />
-                        Signed
+            {visibleOffers.map((offer) => {
+              const isCampusManaged =
+                mode === "admin" &&
+                (offer.role_category === "core_team" ||
+                  offer.role_category === "volunteer");
+              return (
+                <div
+                  key={offer.id}
+                  className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-6"
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-[11px] font-bold text-[#8B857C]">
+                        {offer.reference_code}
                       </span>
-                    ) : offer.status === "revoked" ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF0EC] px-2.5 py-0.5 text-[10px] font-bold text-[#F05A3E]">
-                        <XCircle size={11} weight="duotone" />
-                        Revoked
+                      {offer.status === "accepted" ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[10px] font-bold text-[#14532D]">
+                          <CheckCircle size={11} weight="duotone" />
+                          Signed
+                        </span>
+                      ) : offer.status === "revoked" ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF0EC] px-2.5 py-0.5 text-[10px] font-bold text-[#F05A3E]">
+                          <XCircle size={11} weight="duotone" />
+                          Revoked
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD866] px-2.5 py-0.5 text-[10px] font-bold text-[#2B2308]">
+                          <Clock size={11} weight="duotone" />
+                          Pending Signature
+                        </span>
+                      )}
+                      {isCampusManaged && (
+                        <span className="rounded-full bg-[#DCEEFF] px-2.5 py-0.5 text-[10px] font-bold text-[#143B66]">
+                          Campus Lead Managed
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="font-display text-base font-bold text-[#1A1918]">
+                      {offer.recipient_name}{" "}
+                      <span className="font-sans text-xs font-medium text-[#5E5A54]">
+                        ({offer.recipient_email})
                       </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD866] px-2.5 py-0.5 text-[10px] font-bold text-[#2B2308]">
-                        <Clock size={11} weight="duotone" />
-                        Pending Signature
-                      </span>
-                    )}
+                    </p>
+                    <p className="text-xs font-semibold text-[#F05A3E]">
+                      {offer.role_title} ·{" "}
+                      {offer.leader_groups?.name || "IBM User Group Jalandhar"} ·{" "}
+                      {offer.tenure}
+                    </p>
                   </div>
 
-                  <p className="font-display text-base font-bold text-[#1A1918]">
-                    {offer.recipient_name}{" "}
-                    <span className="font-sans text-xs font-medium text-[#5E5A54]">
-                      ({offer.recipient_email})
-                    </span>
-                  </p>
-                  <p className="text-xs font-semibold text-[#F05A3E]">
-                    {offer.role_title} ·{" "}
-                    {offer.leader_groups?.name || "IBM User Group Jalandhar"} ·{" "}
-                    {offer.tenure}
-                  </p>
-                </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    {offer.status === "accepted" && (
+                      <button
+                        type="button"
+                        onClick={() => downloadOfferLetterPdf(offer)}
+                        className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#DCFCE7] px-3.5 py-1.5 text-xs font-bold text-[#14532D]"
+                      >
+                        <DownloadSimple size={13} weight="bold" />
+                        Download PDF
+                      </button>
+                    )}
 
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  {offer.status === "accepted" && (
-                    <button
-                      type="button"
-                      onClick={() => downloadOfferLetterPdf(offer)}
-                      className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#DCFCE7] px-3.5 py-1.5 text-xs font-bold text-[#14532D]"
-                    >
-                      <DownloadSimple size={13} weight="bold" />
-                      Download PDF
-                    </button>
-                  )}
-
-                  {offer.status === "pending" && (
-                    <button
-                      type="button"
-                      disabled={busyId === offer.id}
-                      onClick={() => handleRevoke(offer.id)}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#F05A3E]/30 bg-[#FFF0EC] px-3.5 py-1.5 text-xs font-bold text-[#F05A3E] hover:bg-[#F05A3E] hover:text-white disabled:opacity-60"
-                    >
-                      <Prohibit size={13} weight="bold" />
-                      Revoke
-                    </button>
-                  )}
+                    {offer.status === "pending" && !isCampusManaged && (
+                      <button
+                        type="button"
+                        disabled={busyId === offer.id}
+                        onClick={() => handleRevoke(offer.id)}
+                        className="inline-flex items-center gap-1 rounded-full border border-[#F05A3E]/30 bg-[#FFF0EC] px-3.5 py-1.5 text-xs font-bold text-[#F05A3E] hover:bg-[#F05A3E] hover:text-white disabled:opacity-60"
+                      >
+                        <Prohibit size={13} weight="bold" />
+                        Revoke
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

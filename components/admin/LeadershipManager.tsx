@@ -926,6 +926,8 @@ export default function LeadershipManager({
                   { id: "leadership", label: "Core Leadership" },
                   { id: "track_lead", label: "Track Leads" },
                   { id: "campus_lead", label: "Campus Leads" },
+                  { id: "core_team", label: "Campus Core Team" },
+                  { id: "volunteer", label: "Campus Volunteers" },
                 ] as const
               ).map((c) => (
                 <button
@@ -990,59 +992,71 @@ export default function LeadershipManager({
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {pagedMembers.map((m) => (
-                <div
-                  key={m.id}
-                  className={`flex items-center justify-between gap-4 rounded-2xl border-[1.5px] bg-white p-4 transition-all hover:border-[#1A1918] ${
-                    editingId === m.id
-                      ? "border-[#F05A3E] shadow-[3px_3px_0px_#1A1918]"
-                      : "border-[#E5DFD5]"
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full bg-[#FFF0EC] px-2.5 py-0.5 text-[10px] font-bold text-[#F05A3E]">
-                        {CATEGORY_LABEL[m.role_category]}
-                      </span>
-                      {m.leader_groups?.name && (
-                        <span className="rounded-full border border-[#E5DFD5] bg-[#FAF8F5] px-2.5 py-0.5 text-[10px] font-semibold text-[#5E5A54]">
-                          {m.leader_groups.name}
+              {pagedMembers.map((m) => {
+                const isCampusTeam =
+                  m.role_category === "core_team" ||
+                  m.role_category === "volunteer";
+                return (
+                  <div
+                    key={m.id}
+                    className={`flex items-center justify-between gap-4 rounded-2xl border-[1.5px] bg-white p-4 transition-all hover:border-[#1A1918] ${
+                      editingId === m.id
+                        ? "border-[#F05A3E] shadow-[3px_3px_0px_#1A1918]"
+                        : "border-[#E5DFD5]"
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="rounded-full bg-[#FFF0EC] px-2.5 py-0.5 text-[10px] font-bold text-[#F05A3E]">
+                          {CATEGORY_LABEL[m.role_category]}
                         </span>
-                      )}
-                      {!m.is_published && (
-                        <span className="text-[10px] font-semibold text-[#8B857C]">
-                          Hidden
-                        </span>
-                      )}
+                        {m.leader_groups?.name && (
+                          <span className="rounded-full border border-[#E5DFD5] bg-[#FAF8F5] px-2.5 py-0.5 text-[10px] font-semibold text-[#5E5A54]">
+                            {m.leader_groups.name}
+                          </span>
+                        )}
+                        {isCampusTeam && (
+                          <span className="rounded-full bg-[#DCEEFF] px-2 py-0.5 text-[10px] font-bold text-[#143B66]">
+                            Campus Lead Managed
+                          </span>
+                        )}
+                        {!m.is_published && (
+                          <span className="text-[10px] font-semibold text-[#8B857C]">
+                            Hidden
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-1.5 truncate font-display text-base font-bold text-[#1A1918]">
+                        {m.full_name}
+                      </h3>
+                      <p className="truncate text-xs text-[#5E5A54]">
+                        {m.display_role}
+                        {m.institution ? ` · ${m.institution}` : ""}
+                      </p>
                     </div>
-                    <h3 className="mt-1.5 truncate font-display text-base font-bold text-[#1A1918]">
-                      {m.full_name}
-                    </h3>
-                    <p className="truncate text-xs text-[#5E5A54]">
-                      {m.display_role}
-                      {m.institution ? ` · ${m.institution}` : ""}
-                    </p>
-                  </div>
 
-                  <div className="flex shrink-0 items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => loadMemberForEdit(m)}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#E5DFD5] bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-bold text-[#1A1918] hover:border-[#1A1918]"
-                    >
-                      <PencilSimple size={12} />
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteMember(m.id)}
-                      className="rounded-full border border-[#da1e28]/30 bg-[#fff1f1] px-3.5 py-1.5 text-xs font-bold text-[#da1e28] hover:bg-[#da1e28] hover:text-white"
-                    >
-                      Remove
-                    </button>
+                    {!isCampusTeam && (
+                      <div className="flex shrink-0 items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => loadMemberForEdit(m)}
+                          className="inline-flex items-center gap-1 rounded-full border border-[#E5DFD5] bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-bold text-[#1A1918] hover:border-[#1A1918]"
+                        >
+                          <PencilSimple size={12} />
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteMember(m.id)}
+                          className="rounded-full border border-[#da1e28]/30 bg-[#fff1f1] px-3.5 py-1.5 text-xs font-bold text-[#da1e28] hover:bg-[#da1e28] hover:text-white"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
 

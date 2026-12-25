@@ -12,7 +12,6 @@ async function AdminOffersContent() {
     supabase
       .from("offer_letters")
       .select("*, leader_groups(id, name, slug)")
-      .in("role_category", ["campus_lead", "track_lead", "leadership"])
       .order("created_at", { ascending: false }),
     supabase
       .from("leader_groups")
