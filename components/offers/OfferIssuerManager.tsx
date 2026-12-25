@@ -6,11 +6,14 @@ import {
   CheckCircle,
   Clock,
   DownloadSimple,
+  Eye,
   FilePlus,
   MagnifyingGlass,
   Prohibit,
+  X,
   XCircle,
 } from "@phosphor-icons/react";
+import OfferLetterDocument from "@/components/offers/OfferLetterDocument";
 import {
   issueOfferLetterAction,
   revokeOfferLetterAction,
@@ -78,6 +81,7 @@ export default function OfferIssuerManager({
   const [userHits, setUserHits] = useState<ProfileSearchHit[]>([]);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [scopeFilter, setScopeFilter] = useState<"all" | "regional" | "campus">("all");
+  const [previewOffer, setPreviewOffer] = useState<OfferLetter | null>(null);
 
   useEffect(() => {
     if (mode !== "admin" || !userMenuOpen) return;
@@ -485,10 +489,19 @@ export default function OfferIssuerManager({
                   </div>
 
                   <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewOffer(offer)}
+                      className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-white px-3.5 py-1.5 text-xs font-bold text-[#1A1918] transition-colors hover:bg-[#FFD866]"
+                    >
+                      <Eye size={13} weight="bold" />
+                      Preview
+                    </button>
+
                     {offer.status === "accepted" && (
                       <button
                         type="button"
-                        onClick={() => downloadOfferLetterPdf(offer)}
+                        onClick={() => void downloadOfferLetterPdf(offer)}
                         className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#DCFCE7] px-3.5 py-1.5 text-xs font-bold text-[#14532D]"
                       >
                         <DownloadSimple size={13} weight="bold" />
@@ -514,6 +527,51 @@ export default function OfferIssuerManager({
           </div>
         )}
       </div>
+
+      {/* A4 Offer Letter Preview Modal */}
+      {previewOffer && (
+        <div
+          onClick={() => setPreviewOffer(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1918]/55 p-3 backdrop-blur-xs sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border-[1.5px] border-[#1A1918] bg-[#FAF8F5] shadow-[6px_6px_0px_#1A1918]"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-[#E8E3D9] bg-white px-5 py-3.5">
+              <div>
+                <span className="font-mono text-[11px] font-bold text-[#8B857C]">
+                  {previewOffer.reference_code}
+                </span>
+                <h3 className="font-display text-sm font-extrabold text-[#1A1918]">
+                  A4 Offer Letter Preview — {previewOffer.recipient_name}
+                </h3>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => void downloadOfferLetterPdf(previewOffer)}
+                  className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#DCFCE7] px-3.5 py-1.5 text-xs font-bold text-[#14532D]"
+                >
+                  <DownloadSimple size={13} weight="bold" />
+                  Download PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewOffer(null)}
+                  className="rounded-full border border-[#E5DFD5] bg-white p-1.5 text-[#5E5A54] hover:border-[#1A1918] hover:text-[#1A1918]"
+                >
+                  <X size={15} weight="bold" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-4 sm:p-8">
+              <OfferLetterDocument offer={previewOffer} />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

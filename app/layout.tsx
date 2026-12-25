@@ -37,6 +37,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  icons: {
+    icon: "/ibmug.png",
+    shortcut: "/ibmug.png",
+    apple: "/ibmug.png",
+  },
   title: {
     default: "IBM User Group Jalandhar — AI, Hybrid Cloud & Open Source Community",
     template: "%s | IBM User Group Jalandhar",

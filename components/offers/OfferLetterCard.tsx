@@ -12,6 +12,7 @@ import {
   XCircle,
 } from "@phosphor-icons/react";
 import SignaturePad from "@/components/offers/SignaturePad";
+import OfferLetterDocument from "@/components/offers/OfferLetterDocument";
 import { acceptOfferLetterAction } from "@/app/offers/actions";
 import { downloadOfferLetterPdf } from "@/lib/offer-pdf";
 import type { OfferLetter } from "@/lib/types";
@@ -132,7 +133,7 @@ export default function OfferLetterCard({ offer }: { offer: OfferLetter }) {
           {offer.status === "accepted" && (
             <button
               type="button"
-              onClick={() => downloadOfferLetterPdf(offer)}
+              onClick={() => void downloadOfferLetterPdf(offer)}
               className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#DCFCE7] px-4 py-1.5 text-xs font-bold text-[#14532D] shadow-[2px_2px_0px_#1A1918] transition-all hover:-translate-y-0.5"
             >
               <DownloadSimple size={14} weight="bold" />
@@ -142,18 +143,18 @@ export default function OfferLetterCard({ offer }: { offer: OfferLetter }) {
         </div>
       </div>
 
-      {/* Sign & Accept Modal */}
+      {/* Sign & Accept A4 Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1918]/50 p-4 backdrop-blur-xs">
-          <div className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border-[1.5px] border-[#1A1918] bg-white p-6 shadow-[6px_6px_0px_#1A1918] sm:p-8">
-            <div className="flex items-start justify-between gap-4 border-b border-[#E8E3D9] pb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1918]/55 p-3 backdrop-blur-xs sm:p-5">
+          <div className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border-[1.5px] border-[#1A1918] bg-[#FAF8F5] shadow-[6px_6px_0px_#1A1918]">
+            <div className="flex items-center justify-between gap-4 border-b border-[#E8E3D9] bg-white px-5 py-3.5 sm:px-6">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0EC] px-3 py-0.5 text-[11px] font-bold text-[#F05A3E]">
                   <FileText size={12} weight="duotone" />
                   {offer.reference_code}
                 </span>
-                <h2 className="mt-2 font-display text-2xl font-extrabold text-[#1A1918]">
-                  Official Offer Letter
+                <h2 className="mt-1 font-display text-lg font-extrabold text-[#1A1918]">
+                  Review &amp; Sign Official Offer Letter
                 </h2>
               </div>
               <button
@@ -165,82 +166,66 @@ export default function OfferLetterCard({ offer }: { offer: OfferLetter }) {
               </button>
             </div>
 
-            {/* Letter Preview */}
-            <div className="mt-5 space-y-3 rounded-2xl border border-[#E8E3D9] bg-[#FAF8F5] p-5 text-xs leading-relaxed text-[#1A1918]">
-              <p>
-                Dear <strong>{offer.recipient_name}</strong>,
-              </p>
-              <p>
-                We are delighted to appoint you as{" "}
-                <strong>{offer.role_title}</strong> with{" "}
-                <strong>
-                  {offer.leader_groups?.name || "IBM User Group Jalandhar"}
-                </strong>{" "}
-                for the <strong>{offer.tenure}</strong> tenure.
-              </p>
-              {offer.description && (
-                <p className="whitespace-pre-line text-[#5E5A54]">
-                  {offer.description}
-                </p>
-              )}
-              <p className="text-[#5E5A54]">
-                Issued by <strong>{offer.issuer_name}</strong> (
-                {offer.issuer_title}).
-              </p>
-            </div>
+            <div className="flex-1 space-y-6 overflow-y-auto p-4 sm:p-7">
+              <OfferLetterDocument offer={offer} />
 
-            <form onSubmit={handleAccept} className="mt-5 space-y-4">
-              {error && (
-                <div className="rounded-2xl border border-[#F05A3E]/30 bg-[#FFF0EC] px-4 py-2.5 text-xs font-semibold text-[#F05A3E]">
-                  {error}
+              <form
+                onSubmit={handleAccept}
+                className="mx-auto max-w-[700px] space-y-4 rounded-2xl border-[1.5px] border-[#1A1918] bg-white p-5 sm:p-6"
+              >
+                {error && (
+                  <div className="rounded-2xl border border-[#F05A3E]/30 bg-[#FFF0EC] px-4 py-2.5 text-xs font-semibold text-[#F05A3E]">
+                    {error}
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5E5A54]">
+                    Full Name (for Digital Signature)
+                  </label>
+                  <input
+                    required
+                    value={signedName}
+                    onChange={(e) => setSignedName(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] focus:border-[#F05A3E] focus:outline-none"
+                  />
                 </div>
-              )}
 
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5E5A54]">
-                  Full Name (for Digital Signature)
+                <SignaturePad onChange={setSignatureDataUrl} />
+
+                <label className="flex items-start gap-2.5 text-xs text-[#5E5A54]">
+                  <input
+                    type="checkbox"
+                    checked={agreed}
+                    onChange={(e) => setAgreed(e.target.checked)}
+                    className="mt-0.5 rounded accent-[#F05A3E]"
+                  />
+                  <span>
+                    I accept this appointment from{" "}
+                    <strong>IBM User Group Jalandhar</strong> and digitally
+                    sign this offer letter for <strong>{offer.role_title}</strong>.
+                  </span>
                 </label>
-                <input
-                  required
-                  value={signedName}
-                  onChange={(e) => setSignedName(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border-[1.5px] border-[#E5DFD5] bg-[#FAF8F5] px-4 py-2.5 text-sm text-[#1A1918] focus:border-[#F05A3E] focus:outline-none"
-                />
-              </div>
 
-              <SignaturePad onChange={setSignatureDataUrl} />
-
-              <label className="flex items-start gap-2.5 text-xs text-[#5E5A54]">
-                <input
-                  type="checkbox"
-                  checked={agreed}
-                  onChange={(e) => setAgreed(e.target.checked)}
-                  className="mt-0.5 rounded accent-[#F05A3E]"
-                />
-                <span>
-                  I accept this appointment and digitally sign this offer letter
-                  for <strong>{offer.role_title}</strong>.
-                </span>
-              </label>
-
-              <div className="flex items-center justify-end gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(false)}
-                  className="rounded-full border border-[#E5DFD5] bg-white px-5 py-2 text-xs font-bold text-[#5E5A54] hover:border-[#1A1918]"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#F05A3E] px-6 py-2.5 text-xs font-bold text-white shadow-[2px_2px_0px_#1A1918] hover:bg-[#D9482D] disabled:opacity-60"
-                >
-                  <PenNib size={14} weight="bold" />
-                  {submitting ? "Signing..." : "Accept & Sign Offer"}
-                </button>
-              </div>
-            </form>
+                <div className="flex items-center justify-end gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setModalOpen(false)}
+                    className="rounded-full border border-[#E5DFD5] bg-white px-5 py-2 text-xs font-bold text-[#5E5A54] hover:border-[#1A1918]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1A1918] bg-[#F05A3E] px-6 py-2.5 text-xs font-bold text-white shadow-[2px_2px_0px_#1A1918] hover:bg-[#D9482D] disabled:opacity-60"
+                  >
+                    <PenNib size={14} weight="bold" />
+                    {submitting ? "Signing..." : "Accept & Sign Offer"}
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       )}
